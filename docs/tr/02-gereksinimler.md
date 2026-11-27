@@ -28,7 +28,7 @@ Bu doküman, Fitness Takibi Veritabanı Projesi'nin işlevsel gereksinimlerini (
 | **BR-03** | Kullanıcılar yalnızca ilgili antrenman programının içeriğinde tanımlı olan aktiviteleri o program kapsamında gerçekleştirebilir. | Veritabanı Şeması (`Aktivite Detayı` bileşik FK `(ProgramID, SıraNo) → Program Aktivitesi`) |
 | **BR-04** | Gerçekleştirilen her aktivite kaydı, ait olduğu program üzerinden yalnızca o programın sahibi olan kullanıcıyla ilişkilendirilir; başka bir kullanıcının programına çelişkili kayıt girilemez. | Veritabanı Şeması (döngüsüz zincir: `Aktivite Detayı → Program Aktivitesi → Antrenman Programı → Kullanıcı`) + Uygulama Yetkilendirmesi |
 | **BR-05** | Bir kullanıcının birden fazla beslenme kaydı olabilir; her beslenme kaydı tek bir kullanıcıya aittir (`1:N`). | Veritabanı Şeması (`Yemek Öğünü.Kimlik FK`) |
-| **BR-06** | Değer aralığı ve tarih doğrulama kuralları (`intensity_rpe` `1–10`, `duration_minutes > 0`, `calories > 0`, `heart_rate > 0`, `end_date >= start_date`, `activity_logs.log_date` değerinin program tarih aralığında olması, izin verilen `meal_type` listesi). | Access Tablo Doğrulama Kuralı + Uygulama Katmanı *(bkz. [04-veri-sozlugu.md](./04-veri-sozlugu.md))* |
+| **BR-06** | Değer aralığı ve tarih doğrulama kuralları (`intensity_rpe` `1–10`, `duration_minutes > 0`, `calories > 0`, `heart_rate > 0`, `end_date >= start_date`, `activity_details.activity_date` değerinin program tarih aralığında olması, izin verilen `meal_type` listesi). | Access Tablo Doğrulama Kuralı + Uygulama Katmanı *(bkz. [04-veri-sozlugu.md](./04-veri-sozlugu.md))* |
 
 ---
 

@@ -6,7 +6,7 @@ Her kullanıcının benzersiz bir kimlik numarası, adı, soyadı, adresi, yaş�
 
 ## 2. Teknik Mimari ve Veritabanı Yaklaşımı
 
-- **Hedef VTYS:** Microsoft Access (`.accdb`) — veritabanı ve uygulama arayüzü entegrasyonu `.accdb` dosyası üzerinden yapılacaktır.
+- **Hedef VTYS:** Microsoft Access (`.accdb`) — veritabanı dosyası `database/fitness_tracking.accdb` konumunda tutulur ve `.gitignore` ile sürüm kontrolü dışında bırakılır; uygulama arayüzü bu dosya üzerinden haberleşir.
 - **Tek Kaynak Yaklaşımı:** Tüm şema, başlangıç verisi, görünüm ve sorgu tanımları `sql/` dizininde sürüm kontrollü olarak tutulur; `.accdb` dosyası bu SQL betikleri temel alınarak oluşturulur ve güncellenir.
 - **Uygulama Arayüzü:** `.accdb` veritabanı ile haberleşen bir kullanıcı arayüzü geliştirilecektir.
 
@@ -16,6 +16,7 @@ Veritabanını inşa eden kurulum betikleri ile senaryo ve test sorguları birbi
 
 ```text
 sql/
+├── 00_drop_tables.sql          # [Sıfırlama] Ters bağımlılık sırasıyla DROP TABLE komutları
 ├── 01_create_tables.sql        # [Kurulum 1] 6 tablonun CREATE TABLE (DDL) tanımları
 ├── 02_seed_data.sql            # [Kurulum 2] Başlangıç ve örnek INSERT verileri (DML)
 ├── 03_views.sql                # [Kurulum 3] External Views tanımları (Faz 4'te eklenecek)

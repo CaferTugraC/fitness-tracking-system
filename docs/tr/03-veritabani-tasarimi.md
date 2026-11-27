@@ -2,7 +2,7 @@
 
 Bu doküman, Fitness Takibi Veritabanı Projesi'nin kavramsal (ER), mantıksal (ilişkisel şema ve 3NF normalizasyon) ve Microsoft Access uygulama seviyesindeki tasarım kararlarını içerir.
 
-> **Not:** Final ER diyagramı `docs/diagrams/` altına eklenecektir.
+> **ER Diyagramları:** [er-diagram-tr.png](../diagrams/er-diagram-tr.png) (Türkçe) | [er-diagram-en.png](../diagrams/er-diagram-en.png) (İngilizce)
 
 ---
 
@@ -111,8 +111,8 @@ SQL betikleri ve veri doğrulama mimarisi hazırlanırken MS Access (ACE/Jet SQL
 
 1. **Silme politikaları (`ON DELETE`):** MS Access yalnızca `RESTRICT` (varsayılan) ve `ON DELETE CASCADE` destekler; `ON DELETE SET NULL` ve `ON DELETE SET DEFAULT` desteklemez. Bu projede veri bütünlüğünü korumak amacıyla tüm ilişkilerde bilinçli olarak **`RESTRICT`** seçilmiştir.
 2. **`CHECK` kısıtları:** MS Access standart SQL görünümü (ANSI-89), `CREATE TABLE` içinde `CHECK (...)` ifadesini desteklemez. Bu nedenle değer aralığı ve kategori kısıtları (`intensity_rpe` `1–10`, `> 0`, `meal_type` listesi, `end_date >= start_date`) [04-veri-sozlugu.md](./04-veri-sozlugu.md) içinde tanımlanır; Access tablo doğrulama kuralları (*Validation Rule*) ve uygulama katmanında zorlanır.
-3. **`CREATE TRIGGER` kısıtı:** MS Access standart SQL `CREATE TRIGGER` sözdizimini desteklemez. Çok tablolu kurallar (ör. `activity_logs.log_date` değerinin ilgili programın `start_date`–`end_date` aralığında olması) uygulama katmanında doğrulanır.
+3. **`CREATE TRIGGER` kısıtı:** MS Access standart SQL `CREATE TRIGGER` sözdizimini desteklemez. Çok tablolu kurallar (ör. `activity_details.activity_date` değerinin ilgili programın `start_date`–`end_date` aralığında olması) uygulama katmanında doğrulanır.
 4. **32-bit `LONG` sınırı:** MS Access'te `LONG` en fazla 32-bit işaretli tamsayı (~2,14 milyar) saklayabildiğinden, uzun kullanıcı kimlik numaralarında taşmayı önlemek için `users.user_id` alanı `TEXT(20)` olarak tanımlanmıştır.
 5. **Tarih tipi ve sabitleri:** MS Access tarih ve tarih-saat için tek tip olarak `DATETIME` kullanır; SQL ifadelerinde tarih sabitleri `#YYYY-MM-DD#` formatında yazılır.
 6. **Tek satırlı `INSERT` ve parantezli `JOIN`:** Her kayıt ayrı `INSERT INTO ... VALUES (...);` ifadesi ile yazılır; 3 ve daha fazla tablolu `JOIN` ifadeleri iç içe parantezlerle kurulur.
-7. **Tablo bağımlılık sırası ve örnek veri:** `01_create_tables.sql` içinde tablolar ebeveynden alt tablolara doğru sıralanır (`users` / `activities` → `workout_programs` / `nutrition_logs` → `program_activities` → `activity_logs`). `02_seed_data.sql`, silme senaryoları test edildiğinde dahi tüm tablolarda anlamlı veri kalacak şekilde yeterli sayıda örnek kayıt içerir.
+7. **Tablo bağımlılık sırası ve örnek veri:** `01_create_tables.sql` içinde tablolar ebeveynden alt tablolara doğru sıralanır (`users` / `activities` → `workout_programs` / `meals` → `program_activities` → `activity_details`). `02_seed_data.sql`, silme senaryoları test edildiğinde dahi tüm tablolarda anlamlı veri kalacak şekilde yeterli sayıda örnek kayıt içerir.

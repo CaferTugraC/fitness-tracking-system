@@ -35,6 +35,7 @@ A relational database-driven fitness tracking application backed by **Microsoft 
 │   ├── en/                 # Translated documentation (English, synced before release)
 │   └── diagrams/           # Final ER and schema diagrams
 ├── sql/                    # Single source of truth for database scripts
+│   ├── 00_drop_tables.sql
 │   ├── 01_create_tables.sql
 │   ├── 02_seed_data.sql
 │   ├── 03_views.sql        # Planned

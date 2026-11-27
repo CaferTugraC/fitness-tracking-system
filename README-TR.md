@@ -35,6 +35,7 @@ Kullanıcı profillerini, kişisel antrenman programlarını, sıralı antrenman
 │   ├── en/                 # Çevrilmiş dokümantasyon (İngilizce, sürüm öncesi senkronize edilir)
 │   └── diagrams/           # Final ER ve şema diyagramları
 ├── sql/                    # Veritabanı betikleri için tek kaynak
+│   ├── 00_drop_tables.sql
 │   ├── 01_create_tables.sql
 │   ├── 02_seed_data.sql
 │   ├── 03_views.sql        # Planlandı
