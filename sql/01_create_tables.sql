@@ -8,11 +8,10 @@
 --
 -- MS Access SQL View Note:
 -- Execute each CREATE TABLE statement one at a time without "--" comment lines.
--- Range/domain validation rules (e.g., RPE 1-10, calories > 0) are documented
--- in docs/tr/04-veri-sozlugu.md for MS Access Validation Rules & app validation.
+-- Lines starting with "-- @query:" define saved query names for scripts/build_db.ps1.
 -- =============================================================================
 
--- 1. users (Manual 11-digit string PK to avoid 32-bit LONG overflow)
+-- @query: 01_create_01_users
 CREATE TABLE users (
     user_id TEXT(20) NOT NULL,
     first_name TEXT(50) NOT NULL,
@@ -23,7 +22,7 @@ CREATE TABLE users (
     CONSTRAINT pk_users PRIMARY KEY (user_id)
 );
 
--- 2. activities (Reusable activity catalog)
+-- @query: 01_create_02_activities
 CREATE TABLE activities (
     activity_id AUTOINCREMENT NOT NULL,
     activity_name TEXT(100) NOT NULL,
@@ -31,7 +30,7 @@ CREATE TABLE activities (
     CONSTRAINT uq_activities_name UNIQUE (activity_name)
 );
 
--- 3. workout_programs (Personal workout programs assigned to a single user)
+-- @query: 01_create_03_workout_programs
 CREATE TABLE workout_programs (
     program_id AUTOINCREMENT NOT NULL,
     user_id TEXT(20) NOT NULL,
@@ -43,7 +42,7 @@ CREATE TABLE workout_programs (
         REFERENCES users (user_id)
 );
 
--- 4. meals (Daily meal and calorie intake records per user)
+-- @query: 01_create_04_meals
 CREATE TABLE meals (
     meal_id AUTOINCREMENT NOT NULL,
     user_id TEXT(20) NOT NULL,
@@ -55,7 +54,7 @@ CREATE TABLE meals (
         REFERENCES users (user_id)
 );
 
--- 5. program_activities (Weak entity: ordered activity list per workout program)
+-- @query: 01_create_05_program_activities
 CREATE TABLE program_activities (
     program_id LONG NOT NULL,
     order_no INTEGER NOT NULL,
@@ -67,7 +66,7 @@ CREATE TABLE program_activities (
         REFERENCES activities (activity_id)
 );
 
--- 6. activity_details (Execution records linked strictly to program_activities)
+-- @query: 01_create_06_activity_details
 CREATE TABLE activity_details (
     activity_detail_id AUTOINCREMENT NOT NULL,
     program_id LONG NOT NULL,

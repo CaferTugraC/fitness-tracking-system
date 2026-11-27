@@ -7,22 +7,23 @@
 --
 -- MS Access SQL View Note:
 -- Execute each statement one at a time without the "--" comment lines.
+-- Lines starting with "-- @query:" define saved query names for scripts/build_db.ps1.
 -- =============================================================================
 
--- 1. Drop activity_details (references program_activities)
+-- @query: 00_drop_01_activity_details
 DROP TABLE activity_details;
 
--- 2. Drop program_activities (references workout_programs, activities)
+-- @query: 00_drop_02_program_activities
 DROP TABLE program_activities;
 
--- 3. Drop meals (references users)
+-- @query: 00_drop_03_meals
 DROP TABLE meals;
 
--- 4. Drop workout_programs (references users)
+-- @query: 00_drop_04_workout_programs
 DROP TABLE workout_programs;
 
--- 5. Drop activities (catalog table)
+-- @query: 00_drop_05_activities
 DROP TABLE activities;
 
--- 6. Drop users (root entity table)
+-- @query: 00_drop_06_users
 DROP TABLE users;
