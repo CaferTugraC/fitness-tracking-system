@@ -77,7 +77,7 @@ Tüm mimari belgeler, gereksinimler, veritabanı tasarımı, normalizasyon anali
 
 - [x] Kavramsal ER tasarımı, ilişkisel şema dönüşümü ve 3NF/BCNF doğrulaması
 - [x] Temel Türkçe dokümantasyon (`docs/tr/`) ve ADR-001
-- [ ] Veri sözlüğü, SQL adlandırma ve kısıt kararlarının netleştirilmesi
+- [x] Veri sözlüğü, SQL adlandırma ve kısıt kararlarının netleştirilmesi
 - [ ] Çekirdek MS Access SQL betikleri (`01_create_tables.sql`, `02_seed_data.sql`) ve `.accdb` kurulumu
 - [ ] Sorgu senaryoları (`sql/queries/`)
 - [ ] External Views (`sql/03_views.sql`)
@@ -88,4 +88,4 @@ Tüm mimari belgeler, gereksinimler, veritabanı tasarımı, normalizasyon anali
 
 ## Lisans
 
-*Belirlenecek*
+Bu proje [MIT Lisansı](./LICENSE) ile lisanslanmıştır.

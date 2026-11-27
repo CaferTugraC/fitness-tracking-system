@@ -77,7 +77,7 @@ All architecture, requirements, database design, normalization analysis, and Arc
 
 - [x] Conceptual ER design, relational schema mapping, and 3NF/BCNF verification
 - [x] Core Turkish documentation (`docs/tr/`) and ADR-001
-- [ ] Data dictionary and SQL naming/constraint finalization
+- [x] Data dictionary and SQL naming/constraint finalization
 - [ ] Core MS Access SQL scripts (`01_create_tables.sql`, `02_seed_data.sql`) and `.accdb` setup
 - [ ] Query scenarios (`sql/queries/`)
 - [ ] External views (`sql/03_views.sql`)
@@ -88,4 +88,4 @@ All architecture, requirements, database design, normalization analysis, and Arc
 
 ## License
 
-*TBD*
+This project is licensed under the [MIT License](./LICENSE).
