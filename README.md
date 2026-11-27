@@ -2,7 +2,7 @@
 
 A relational database-driven fitness tracking application backed by **Microsoft Access (`.accdb`)**, designed to manage user profiles, personalized workout programs, ordered workout activities, exercise execution logs, and nutrition records.
 
-> **Project Status:** In active development (Database design & documentation phase).
+> **Project Status:** In active development (Core MS Access schema, seed data, and automation script completed; query scenarios next).
 
 ---
 
@@ -34,6 +34,8 @@ A relational database-driven fitness tracking application backed by **Microsoft 
 │   ├── tr/                 # Source documentation (Turkish)
 │   ├── en/                 # Translated documentation (English, synced before release)
 │   └── diagrams/           # Final ER and schema diagrams
+├── scripts/                # Database build, validation, and Access query sync scripts
+│   └── build_db.ps1
 ├── sql/                    # Single source of truth for database scripts
 │   ├── 00_drop_tables.sql
 │   ├── 01_create_tables.sql
@@ -62,11 +64,13 @@ All architecture, requirements, database design, normalization analysis, and Arc
 
 ### Database Setup
 
-1. Create a new Microsoft Access database (`.accdb`).
-2. Execute the core SQL scripts in order:
-   1. `sql/01_create_tables.sql` — Create tables and referential integrity constraints.
-   2. `sql/02_seed_data.sql` — Populate initial sample data.
-   3. `sql/03_views.sql` — Create external views *(planned)*.
+1. Create an empty Microsoft Access database at `database/fitness-tracking-system.accdb` (ignored by Git).
+2. Close Microsoft Access and run the automated setup script from the repository root:
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\scripts\build_db.ps1 -Mode Rebuild -CleanQueries
+   ```
+   This runs `sql/00_drop_tables.sql`, `sql/01_create_tables.sql`, applies all 10 MS Access Validation Rules, loads `sql/02_seed_data.sql`, and registers all ordered `-- @query:` entries as native Access Saved Queries.
+   *(Alternatively, each SQL statement in `sql/` can be executed manually one by one in MS Access SQL View.)*
 
 ### Running the Application
 
@@ -79,7 +83,7 @@ All architecture, requirements, database design, normalization analysis, and Arc
 - [x] Conceptual ER design, relational schema mapping, and 3NF/BCNF verification
 - [x] Core Turkish documentation (`docs/tr/`) and ADR-001
 - [x] Data dictionary and SQL naming/constraint finalization
-- [ ] Core MS Access SQL scripts (`01_create_tables.sql`, `02_seed_data.sql`) and `.accdb` setup
+- [x] Core MS Access SQL scripts (`00_drop_tables.sql`, `01_create_tables.sql`, `02_seed_data.sql`), `scripts/build_db.ps1`, and `.accdb` setup
 - [ ] Query scenarios (`sql/queries/`)
 - [ ] External views (`sql/03_views.sql`)
 - [ ] User interface (`src/`)

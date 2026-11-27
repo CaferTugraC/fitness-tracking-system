@@ -38,7 +38,7 @@ Bu doküman, Fitness Takibi Veritabanı Projesi'nin işlevsel gereksinimlerini (
 |---|---|---|
 | **NFR-01** | Veri Bütünlüğü ve Normalizasyon | İlişkisel veritabanı şeması en az **3. Normal Form (3NF)** (mevcut tasarımda **BCNF**) kurallarını sağlamalı ve tüm referans bütünlüğü kuralları PK/FK kısıtlarıyla zorlanmalıdır. |
 | **NFR-02** | Platform Uyumluluğu | Tüm SQL tanımları ve sorguları **Microsoft Access (`.accdb`)** (ACE/Jet SQL) sözdizimi ile tam uyumlu olmalıdır. |
-| **NFR-03** | Tek Kaynak ve Sürüm Kontrolü | Tüm DDL/DML SQL komutları `sql/` dizininde düzenli dosyalar halinde tutulmalı; kurulum SQL betikleri (`01_`, `02_`, `03_`) ile senaryo ve test sorguları (`sql/queries/`) ayrılmalıdır. |
+| **NFR-03** | Tek Kaynak ve Sürüm Kontrolü | Tüm DDL/DML SQL komutları `sql/` dizininde düzenli dosyalar halinde tutulmalı; kurulum SQL betikleri (`00_`, `01_`, `02_`, `03_`) ile senaryo ve test sorguları (`sql/queries/`) ayrılmalı, `scripts/build_db.ps1` ile `.accdb` üzerinde yeniden üretilebilmelidir. |
 | **NFR-04** | Çift Dilli Dokümantasyon | Dokümantasyon `docs/tr/` altında kaynak olarak hazırlanır, sürüm öncesi `docs/en/` ile senkronize edilir. |
 
 ---
@@ -55,14 +55,15 @@ Bu doküman, Fitness Takibi Veritabanı Projesi'nin işlevsel gereksinimlerini (
 
 ---
 
-## 6. İzlenebilirlik Matrisi (Taslak)
+## 6. İzlenebilirlik Matrisi
 
-| Gereksinim / Kural | Karşılayan Tablo(lar) | Veritabanı Mekanizması | SQL Dosyası |
+| Gereksinim / Kural | Karşılayan SQL Tablosu | Veritabanı Mekanizması | SQL Dosyası |
 |---|---|---|---|
-| `FR-01` | `Kullanıcı` | `PK(Kimlik)` | `sql/01_create_tables.sql` |
-| `FR-02`, `BR-01` | `Antrenman Programı` | `PK(ProgramID)`, `FK(Kimlik)` | `sql/01_create_tables.sql` |
-| `FR-03` | `Aktivite` | `PK(AktiviteID)` | `sql/01_create_tables.sql` |
-| `FR-04`, `BR-02` | `Program Aktivitesi` | Bileşik `PK(ProgramID, SıraNo)`, `FK(ProgramID)`, `FK(AktiviteID)` | `sql/01_create_tables.sql` |
-| `FR-05`, `BR-03`, `BR-04` | `Aktivite Detayı` | `PK(AktiviteDetayıID)`, Bileşik `FK(ProgramID, SıraNo)` | `sql/01_create_tables.sql` |
-| `FR-06`, `BR-05` | `Yemek Öğünü` | `PK(ÖğünID)`, `FK(Kimlik)` | `sql/01_create_tables.sql` |
+| `FR-01` | `users` | `PK(user_id)` | `sql/01_create_tables.sql` |
+| `FR-02`, `BR-01` | `workout_programs` | `PK(program_id)`, `FK(user_id)` | `sql/01_create_tables.sql` |
+| `FR-03` | `activities` | `PK(activity_id)`, `UNIQUE(activity_name)` | `sql/01_create_tables.sql` |
+| `FR-04`, `BR-02` | `program_activities` | Bileşik `PK(program_id, order_no)`, `FK(program_id)`, `FK(activity_id)` | `sql/01_create_tables.sql` |
+| `FR-05`, `BR-03`, `BR-04` | `activity_details` | `PK(activity_detail_id)`, Bileşik `FK(program_id, order_no)` | `sql/01_create_tables.sql` |
+| `FR-06`, `BR-05` | `meals` | `PK(meal_id)`, `FK(user_id)` | `sql/01_create_tables.sql` |
+| `BR-06` | Tüm ilgili tablolar | MS Access *Validation Rules* + Uygulama Katmanı | `scripts/build_db.ps1` |
 | `FR-07` | Tüm tablolar | `INSERT`, `SELECT`, `UPDATE`, `DELETE` | `sql/02_seed_data.sql`, `sql/queries/` |

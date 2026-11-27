@@ -2,7 +2,7 @@
 
 Kullanıcı profillerini, kişisel antrenman programlarını, sıralı antrenman aktivitelerini, egzersiz gerçekleştirme kayıtlarını ve beslenme kayıtlarını yönetmek için tasarlanmış, **Microsoft Access (`.accdb`)** tabanlı ilişkisel veritabanı uygulaması.
 
-> **Proje Durumu:** Aktif geliştirme aşamasında (Veritabanı tasarımı ve dokümantasyon fazı).
+> **Proje Durumu:** Aktif geliştirme aşamasında (Çekirdek MS Access şeması, örnek veriler ve kurulum scripti tamamlandı; sıradaki adım sorgu senaryoları).
 
 ---
 
@@ -34,6 +34,8 @@ Kullanıcı profillerini, kişisel antrenman programlarını, sıralı antrenman
 │   ├── tr/                 # Kaynak dokümantasyon (Türkçe)
 │   ├── en/                 # Çevrilmiş dokümantasyon (İngilizce, sürüm öncesi senkronize edilir)
 │   └── diagrams/           # Final ER ve şema diyagramları
+├── scripts/                # Veritabanı kurulum, doğrulama kuralı ve Access sorgu senkronizasyon betikleri
+│   └── build_db.ps1
 ├── sql/                    # Veritabanı betikleri için tek kaynak
 │   ├── 00_drop_tables.sql
 │   ├── 01_create_tables.sql
@@ -62,11 +64,13 @@ Tüm mimari belgeler, gereksinimler, veritabanı tasarımı, normalizasyon anali
 
 ### Veritabanı Kurulumu
 
-1. Yeni bir Microsoft Access veritabanı (`.accdb`) oluşturun.
-2. Çekirdek SQL betiklerini sırasıyla çalıştırın:
-   1. `sql/01_create_tables.sql` — Tabloları ve referans bütünlüğü kısıtlarını oluşturur.
-   2. `sql/02_seed_data.sql` — Başlangıç örnek verilerini ekler.
-   3. `sql/03_views.sql` — External Views tanımlarını oluşturur *(planlandı)*.
+1. `database/fitness-tracking-system.accdb` konumunda boş bir Microsoft Access veritabanı oluşturun (Git tarafından yoksayılır).
+2. Microsoft Access'i kapatıp proje kök dizininden kurulum betiğini çalıştırın:
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\scripts\build_db.ps1 -Mode Rebuild -CleanQueries
+   ```
+   Bu komut sırasıyla `sql/00_drop_tables.sql` ve `sql/01_create_tables.sql` dosyalarını çalıştırır, 10 MS Access *Validation Rule* kuralını uygular, `sql/02_seed_data.sql` verilerini yükler ve tüm `-- @query:` sorgularını sıralı olarak Access Sorgular paneline kaydeder.
+   *(İsteğe bağlı olarak `sql/` içindeki her komut MS Access SQL Görünümünden el ile tek tek de çalıştırılabilir.)*
 
 ### Uygulamayı Çalıştırma
 
@@ -79,7 +83,7 @@ Tüm mimari belgeler, gereksinimler, veritabanı tasarımı, normalizasyon anali
 - [x] Kavramsal ER tasarımı, ilişkisel şema dönüşümü ve 3NF/BCNF doğrulaması
 - [x] Temel Türkçe dokümantasyon (`docs/tr/`) ve ADR-001
 - [x] Veri sözlüğü, SQL adlandırma ve kısıt kararlarının netleştirilmesi
-- [ ] Çekirdek MS Access SQL betikleri (`01_create_tables.sql`, `02_seed_data.sql`) ve `.accdb` kurulumu
+- [x] Çekirdek MS Access SQL betikleri (`00_drop_tables.sql`, `01_create_tables.sql`, `02_seed_data.sql`), `scripts/build_db.ps1` ve `.accdb` kurulumu
 - [ ] Sorgu senaryoları (`sql/queries/`)
 - [ ] External Views (`sql/03_views.sql`)
 - [ ] Kullanıcı arayüzü (`src/`)

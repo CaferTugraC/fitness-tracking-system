@@ -121,7 +121,7 @@ Microsoft Access (ACE/Jet SQL) motorunun teknik sınırları nedeniyle kısıtla
 
 ## 5. MS Access Tasarım Görünümü Doğrulama Kuralları (*Validation Rules*)
 
-`sql/01_create_tables.sql` çalıştırıldıktan sonra aşağıdaki ifadeler MS Access Tablo Tasarım Görünümüne (*Design View*) doğrudan uygulanabilir:
+`sql/01_create_tables.sql` çalıştırıldıktan sonra aşağıdaki ifadeler MS Access Tablo Tasarım Görünümüne (*Design View*) el ile girilebileceği gibi, `scripts/build_db.ps1 -Mode ApplyRules` (veya `-Mode Rebuild`) komutuyla otomatik olarak da uygulanabilir:
 
 | Tablo | Hedef (Alan / Tablo) | Access *Validation Rule* | Önerilen *Validation Text* |
 |---|---|---|---|
