@@ -1,8 +1,10 @@
 # Fitness Takibi Sistemi
 
+[English](./README.md) | **Türkçe**
+
 Kullanıcı profillerini, kişisel antrenman programlarını, sıralı antrenman aktivitelerini, egzersiz gerçekleştirme kayıtlarını ve beslenme kayıtlarını yönetmek için tasarlanmış, **Microsoft Access (`.accdb`)** tabanlı ilişkisel veritabanı uygulaması.
 
-> **Proje Durumu:** Aktif geliştirme aşamasında (Çekirdek MS Access şeması, örnek veriler ve kurulum scripti tamamlandı; sıradaki adım sorgu senaryoları).
+> **Proje Durumu:** Aktif geliştirme aşamasında (Çekirdek MS Access şeması, örnek veriler, kurulum betiği ve sorgu senaryoları tamamlandı; sıradaki adım kullanıcı arayüzü).
 
 ---
 
@@ -35,13 +37,14 @@ Kullanıcı profillerini, kişisel antrenman programlarını, sıralı antrenman
 │   ├── en/                 # Çevrilmiş dokümantasyon (İngilizce, sürüm öncesi senkronize edilir)
 │   └── diagrams/           # Final ER ve şema diyagramları
 ├── scripts/                # Veritabanı kurulum, doğrulama kuralı ve Access sorgu senkronizasyon betikleri
+│   ├── README.md           # Hızlı başlangıç komutları (TR / EN)
 │   └── build_db.ps1
 ├── sql/                    # Veritabanı betikleri için tek kaynak
 │   ├── 00_drop_tables.sql
 │   ├── 01_create_tables.sql
 │   ├── 02_seed_data.sql
 │   ├── 03_views.sql        # Planlandı
-│   └── queries/            # Senaryo ve doğrulama sorguları (Planlandı)
+│   └── queries/            # Senaryo ve doğrulama sorguları (select, update, delete)
 └── src/                    # Uygulama kaynak kodları (Planlandı)
 ```
 
@@ -49,9 +52,10 @@ Kullanıcı profillerini, kişisel antrenman programlarını, sıralı antrenman
 
 ## Dokümantasyon
 
-Tüm mimari belgeler, gereksinimler, veritabanı tasarımı, normalizasyon analizi ve Mimari Karar Kayıtları (ADR) [`docs/`](./docs/README.md) dizininde yer alır.
+Tüm mimari belgeler, gereksinimler, veritabanı tasarımı, normalizasyon analizi, veri sözlüğü, sorgu senaryoları ve Mimari Karar Kayıtları (ADR) [`docs/`](./docs/README.md#türkçe) dizininde yer alır.
 
-- Dokümantasyon Dizini ve Çeviri Kuralları: [docs/README.md](./docs/README.md)
+- Dokümantasyon Dizini ve Çeviri Kuralları: [docs/README.md](./docs/README.md#türkçe)
+- Veritabanı Otomasyon Betiği Kılavuzu: [scripts/README.md](./scripts/README.md#türkçe)
 
 ---
 
@@ -84,9 +88,9 @@ Tüm mimari belgeler, gereksinimler, veritabanı tasarımı, normalizasyon anali
 - [x] Temel Türkçe dokümantasyon (`docs/tr/`) ve ADR-001
 - [x] Veri sözlüğü, SQL adlandırma ve kısıt kararlarının netleştirilmesi
 - [x] Çekirdek MS Access SQL betikleri (`00_drop_tables.sql`, `01_create_tables.sql`, `02_seed_data.sql`), `scripts/build_db.ps1` ve `.accdb` kurulumu
-- [ ] Sorgu senaryoları (`sql/queries/`)
-- [ ] External Views (`sql/03_views.sql`)
+- [x] Sorgu senaryoları (`sql/queries/`)
 - [ ] Kullanıcı arayüzü (`src/`)
+- [ ] External Views (`sql/03_views.sql`)
 - [ ] İngilizce dokümantasyon senkronizasyonu (`docs/en/`)
 
 ---

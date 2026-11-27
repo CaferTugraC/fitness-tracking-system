@@ -1,6 +1,6 @@
 # Fitness Tracking System
 
-**English** | [Türkçe](./README.tr.md)
+**English** | [Türkçe](./README-TR.md)
 
 A relational database-driven fitness tracking application backed by **Microsoft Access (`.accdb`)**, designed to manage user profiles, personalized workout programs, ordered workout activities, exercise execution logs, and nutrition records.
 
