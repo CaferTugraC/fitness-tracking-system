@@ -31,5 +31,5 @@ Proje senaryosuna göre:
 - **Tam 3NF / BCNF uyumu:** Gereksiz `Kimlik` tekrarı ve geçişli bağımlılık ortadan kalkar.
 
 ### Dikkat Edilmesi Gerekenler
-- Bir kullanıcının tüm egzersiz geçmişini listelemek için `Aktivite Detayı`, `Program Aktivitesi` ve `Antrenman Programı` tabloları birleştirilir (`JOIN`); bu sorgular Faz 4'te **External Views** ile sadeleştirilecektir.
+- Bir kullanıcının tüm egzersiz geçmişini listelemek için `Aktivite Detayı`, `Program Aktivitesi` ve `Antrenman Programı` tabloları birleştirilir (`JOIN`); bu sorgular Faz 4'te kullanıcı arayüzüyle birlikte isteğe bağlı **External Views** kullanılarak sadeleştirilebilir.
 - Oturum açan kullanıcının yalnızca kendi `ProgramID`'sine kayıt göndermesi uygulama katmanında (yetkilendirme) ayrıca doğrulanır.

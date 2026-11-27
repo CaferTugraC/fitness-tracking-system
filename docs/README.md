@@ -33,7 +33,7 @@ Herhangi bir çelişki durumunda `tr/` sürümü geçerlidir.
 | ADR-001: Program Aktivitesi Zayıf Varlığı | [001-program-aktivitesi-zayif-varlik.md](./tr/adr/001-program-aktivitesi-zayif-varlik.md) | — | Kaynak hazır (`en/` bekliyor) |
 | Veri Sözlüğü | [04-veri-sozlugu.md](./tr/04-veri-sozlugu.md) | — | Kaynak hazır (`en/` bekliyor) |
 | Sorgu Senaryoları | [05-sorgu-senaryolari.md](./tr/05-sorgu-senaryolari.md) | — | Kaynak hazır (`en/` bekliyor) |
-| External Views | *Planlandı (Faz 4)* | — | Planlandı |
+| External Views | *İsteğe bağlı (Faz 4 — Arayüz)* | — | İsteğe bağlı |
 
 ### Kurallar
 
@@ -72,7 +72,7 @@ If `tr/` changes after this date (or commit), the corresponding `en/` file is co
 | ADR-001: Program Activity Weak Entity | [001-program-aktivitesi-zayif-varlik.md](./tr/adr/001-program-aktivitesi-zayif-varlik.md) | — | Source ready (`en/` pending) |
 | Data Dictionary | [04-veri-sozlugu.md](./tr/04-veri-sozlugu.md) | — | Source ready (`en/` pending) |
 | Query Scenarios | [05-sorgu-senaryolari.md](./tr/05-sorgu-senaryolari.md) | — | Source ready (`en/` pending) |
-| External Views | *Planned (Phase 4)* | — | Pending |
+| External Views | *Optional (Phase 4 — UI)* | — | Optional |
 
 ### Rules
 

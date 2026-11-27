@@ -15,7 +15,7 @@ Bu doküman, Fitness Takibi Veritabanı Projesi'nin işlevsel gereksinimlerini (
 | **FR-05** | Gerçekleştirilen Aktivite Kaydı | Kullanıcılar kendi antrenman programlarında yer alan aktiviteleri gerçekleştirdikçe tarih, egzersiz süresi, yoğunluk ve kalp atış hızı bilgileri kaydedilebilmelidir. Aynı program aktivitesi farklı zamanlarda birden fazla kez kaydedilebilmelidir. |
 | **FR-06** | Beslenme Kaydı Yönetimi | Sistem; kullanıcılar için kalori alımı, öğün türü ve tarih bilgilerini içeren birden fazla beslenme kaydı (`Yemek Öğünü`) tutabilmelidir. |
 | **FR-07** | Temel Veri İşlemleri ve Raporlama | Sistem; veriler üzerinde `SELECT`, `INSERT`, `UPDATE` ve `DELETE` işlemlerini desteklemelidir. |
-| **FR-08** | Kullanıcı Arayüzü *(Planlandı — Faz 5)* | Veritabanı (`.accdb`) ile haberleşerek temel işlemleri gerçekleştiren bir kullanıcı arayüzü sunulacaktır. |
+| **FR-08** | Kullanıcı Arayüzü *(Planlandı — Faz 4)* | Veritabanı (`.accdb`) ile haberleşerek temel işlemleri gerçekleştiren bir kullanıcı arayüzü sunulacaktır. |
 
 ---
 
@@ -45,7 +45,7 @@ Bu doküman, Fitness Takibi Veritabanı Projesi'nin işlevsel gereksinimlerini (
 
 ## 4. External Views (`EV`)
 
-> **Durum:** Faz 4'te tanımlanacaktır (`EV-01`, `EV-02`, ...).
+> **Durum:** Faz 4'te kullanıcı arayüzüyle birlikte isteğe bağlı olarak tanımlanacaktır (`EV-01`, `EV-02`, ...). Temel veritabanı işlevleri için zorunlu değildir; ancak kullanıcı arayüzünde çok tablolu `JOIN` mantığını soyutlamak, veri erişimini sadeleştirmek ve bakım kolaylığı sağlamak amacıyla arayüz katmanıyla birlikte uygulanması önerilir.
 
 ---
 

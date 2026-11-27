@@ -19,7 +19,7 @@ sql/
 ├── 00_drop_tables.sql          # [Sıfırlama] Ters bağımlılık sırasıyla DROP TABLE komutları
 ├── 01_create_tables.sql        # [Kurulum 1] 6 tablonun CREATE TABLE (DDL) tanımları
 ├── 02_seed_data.sql            # [Kurulum 2] Başlangıç ve örnek INSERT verileri (DML)
-├── 03_views.sql                # [Kurulum 3] External Views tanımları (Faz 4 — isteğe bağlı)
+├── 03_views.sql                # [Kurulum 3] External Views tanımları (Faz 4 — arayüzle birlikte, isteğe bağlı)
 └── queries/                    # [Senaryo ve Test Sorguları]
     ├── select_queries.sql      # Kurgulanan SELECT senaryoları (QS-01..QS-04)
     ├── update_queries.sql      # Kurgulanan UPDATE senaryoları (QS-05..QS-07)
@@ -35,9 +35,8 @@ scripts/
 | **Faz 1** | Tasarım Kararları ve Dokümantasyon | ER tasarımı, ilişkisel şema, 3NF analizi, temel `docs/tr/` dokümanları, veri sözlüğü ve tasarım kararlarının netleştirilmesi | Tamamlandı |
 | **Faz 2** | Çekirdek Veritabanı Kurulumu | `sql/00_drop_tables.sql`, `01_create_tables.sql`, `02_seed_data.sql`, `scripts/build_db.ps1` ve `.accdb` (tablolar, 10 doğrulama kuralı, 50 sıralı kayıtlı sorgu) kurulumu | Tamamlandı |
 | **Faz 3** | Sorgu Senaryoları ve Testler | [05-sorgu-senaryolari.md](./05-sorgu-senaryolari.md), `sql/queries/` (`4 SELECT`, `3 UPDATE`, `3 DELETE`) ve `.accdb` üzerinde 60 kayıtlı sorgu doğrulaması | Tamamlandı |
-| **Faz 5** | Kullanıcı Arayüzü | `.accdb` veritabanı ile haberleşen temel kullanıcı arayüzünün geliştirilmesi | Sıradaki |
-| **Faz 4** | External Views | External Views (`EV-xx`) gereksinimlerinin belirlenmesi ve `sql/03_views.sql` ile `.accdb`'ye eklenmesi | Planlandı |
-| **Faz 6** | Çeviri (`docs/en/`) ve Sürüm Hazırlığı | `docs/en/` çevirilerinin senkronize edilmesi, `.accdb` ve dokümantasyonun son doğrulaması | Planlandı |
+| **Faz 4** | Kullanıcı Arayüzü *(+ İsteğe Bağlı External Views)* | `.accdb` veritabanı ile haberleşen temel kullanıcı arayüzü; isteğe bağlı olarak arayüz sorgularını soyutlamak için `sql/03_views.sql` (`EV-xx`) | Sıradaki |
+| **Faz 5** | Çeviri (`docs/en/`) ve Sürüm Hazırlığı | `docs/en/` çevirilerinin senkronize edilmesi, `.accdb` ve dokümantasyonun son doğrulaması | Planlandı |
 
 ## 4. Tasarım Kararları Durumu
 
@@ -48,5 +47,4 @@ SQL ve arayüz aşamaları için alınan ve açık kalan tasarım kararları:
 - [x] `Yaş` alanı: Senaryoyla uyumlu olarak doğrudan `age` (`INTEGER`) saklanır
 - [x] Silme politikası: Tüm FK'lerde bilinçli olarak `ON DELETE RESTRICT` (kasıtlı toplu silme uygulama katmanında kullanıcı onayıyla yönetilir)
 - [x] Sütun değer kısıtları ve birimler: `intensity_rpe` (`1–10` RPE), `duration_minutes` (dakika), `meal_type` (`Breakfast`, `Lunch`, `Dinner`, `Snack`, `Other`), tarih alanları `DATETIME` — detaylar için bkz. [04-veri-sozlugu.md](./04-veri-sozlugu.md)
-- [ ] External Views kapsamı ve rol yapısı (Faz 4)
-- [ ] Arayüz programlama dili ve platformu (Faz 5)
+- [ ] Arayüz programlama dili, platformu ve isteğe bağlı External Views kapsamı (Faz 4)

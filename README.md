@@ -43,7 +43,7 @@ A relational database-driven fitness tracking application backed by **Microsoft 
 │   ├── 00_drop_tables.sql
 │   ├── 01_create_tables.sql
 │   ├── 02_seed_data.sql
-│   ├── 03_views.sql        # Planned
+│   ├── 03_views.sql        # Optional (with UI)
 │   └── queries/            # Scenario and verification queries (`select`, `update`, `delete`)
 └── src/                    # Application source code (Planned)
 ```
@@ -89,8 +89,7 @@ All architecture, requirements, database design, normalization analysis, and Arc
 - [x] Data dictionary and SQL naming/constraint finalization
 - [x] Core MS Access SQL scripts (`00_drop_tables.sql`, `01_create_tables.sql`, `02_seed_data.sql`), `scripts/build_db.ps1`, and `.accdb` setup
 - [x] Query scenarios (`sql/queries/`)
-- [ ] User interface (`src/`)
-- [ ] External views (`sql/03_views.sql`)
+- [ ] User interface (`src/`) and optional External Views (`sql/03_views.sql`, recommended for abstracting multi-table joins in the UI)
 - [ ] English documentation sync (`docs/en/`)
 
 ---

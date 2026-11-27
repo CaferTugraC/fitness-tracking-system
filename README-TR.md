@@ -43,7 +43,7 @@ Kullanıcı profillerini, kişisel antrenman programlarını, sıralı antrenman
 │   ├── 00_drop_tables.sql
 │   ├── 01_create_tables.sql
 │   ├── 02_seed_data.sql
-│   ├── 03_views.sql        # Planlandı
+│   ├── 03_views.sql        # İsteğe bağlı (arayüzle birlikte)
 │   └── queries/            # Senaryo ve doğrulama sorguları (select, update, delete)
 └── src/                    # Uygulama kaynak kodları (Planlandı)
 ```
@@ -89,8 +89,7 @@ Tüm mimari belgeler, gereksinimler, veritabanı tasarımı, normalizasyon anali
 - [x] Veri sözlüğü, SQL adlandırma ve kısıt kararlarının netleştirilmesi
 - [x] Çekirdek MS Access SQL betikleri (`00_drop_tables.sql`, `01_create_tables.sql`, `02_seed_data.sql`), `scripts/build_db.ps1` ve `.accdb` kurulumu
 - [x] Sorgu senaryoları (`sql/queries/`)
-- [ ] Kullanıcı arayüzü (`src/`)
-- [ ] External Views (`sql/03_views.sql`)
+- [ ] Kullanıcı arayüzü (`src/`) ve isteğe bağlı External Views (`sql/03_views.sql`, arayüzde çok tablolu `JOIN` soyutlaması ve bakım kolaylığı için önerilir)
 - [ ] İngilizce dokümantasyon senkronizasyonu (`docs/en/`)
 
 ---
