@@ -25,7 +25,7 @@ If `tr/` changes after this date (or commit), the `en/` file is considered obsol
 | Requirements & Business Rules | [02-gereksinimler.md](./tr/02-gereksinimler.md) | — | Source ready (`en/` pending) |
 | Database Design (ER, 7-Step, 3NF) | [03-veritabani-tasarimi.md](./tr/03-veritabani-tasarimi.md) | — | Source ready (`en/` pending) |
 | ADR-001: Program Activity Weak Entity | [001-program-aktivitesi-zayif-varlik.md](./tr/adr/001-program-aktivitesi-zayif-varlik.md) | — | Source ready (`en/` pending) |
-| Data Dictionary | *Planned (Phase 1–2)* | — | Pending design decisions |
+| Data Dictionary | [04-veri-sozlugu.md](./tr/04-veri-sozlugu.md) | — | Source ready (`en/` pending) |
 | Query Scenarios | *Planned (Phase 3)* | — | Pending |
 | External Views | *Planned (Phase 4)* | — | Pending |
 
