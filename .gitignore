@@ -1,1 +1,3 @@
 notes/
+database/*.accdb
+database/*.laccdb
