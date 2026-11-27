@@ -51,7 +51,20 @@ Bu doküman, Fitness Takibi Veritabanı Projesi'nin işlevsel gereksinimlerini (
 
 ## 5. Sorgu Senaryoları (`QS`)
 
-> **Durum:** Faz 3'te `SELECT`, `UPDATE` ve `DELETE` senaryoları kurgulanıp `sql/queries/` ile eşleştirilecektir.
+Detaylı SQL tanımları, MS Access doğrulama sonuçları ve `ON DELETE RESTRICT` negatif doğrulama testi [05-sorgu-senaryolari.md](./05-sorgu-senaryolari.md) dokümanında yer alır.
+
+| ID | Tür | Kayıtlı Sorgu Adı | Özet |
+|---|---|---|---|
+| **QS-01** | `SELECT` | `04_select_01_program_schedule` | Kullanıcıların antrenman programlarını ve sıralı aktivite planlarını listeler (`4` tablolu `INNER JOIN`). |
+| **QS-02** | `SELECT` | `04_select_02_user_workout_summary` | Kasım 2026 dönemindeki kullanıcı bazlı seans, toplam süre, ortalama yoğunluk ve maksimum kalp atış hızı özetini çıkarır. |
+| **QS-03** | `SELECT` | `04_select_03_daily_calorie_intake` | Kullanıcıların günlük `1000` kcal ve üzeri toplam kalori alımlarını öğün sayısıyla birlikte raporlar (`GROUP BY`, `HAVING`). |
+| **QS-04** | `SELECT` | `04_select_04_unlogged_program_steps` | Programlara eklenmiş ancak henüz gerçekleştirme kaydı girilmemiş aktivite adımlarını listeler (`LEFT JOIN`, `IS NULL`). |
+| **QS-05** | `UPDATE` | `05_update_01_user_address` | Belirli bir kullanıcının açık adres bilgisini günceller. |
+| **QS-06** | `UPDATE` | `05_update_02_extend_program_end_date` | Belirli bir antrenman programının bitiş tarihini `[end_date] >= [start_date]` kuralına uygun şekilde uzatır. |
+| **QS-07** | `UPDATE` | `05_update_03_activity_detail_metrics` | Gerçekleştirilen bir egzersiz kaydının süre, yoğunluk (`RPE`) ve kalp atış hızı değerlerini düzeltir. |
+| **QS-08** | `DELETE` | `06_delete_01_meal_record` | Hatalı girilmiş tekil bir beslenme kaydını siler. |
+| **QS-09** | `DELETE` | `06_delete_02_activity_detail_record` | Belirli bir gerçekleştirilen egzersiz kaydını siler. |
+| **QS-10** | `DELETE` | `06_delete_03_unused_program_activity` | Henüz egzersiz kaydı bulunmayan bir program adımını bileşik PK ile `ON DELETE RESTRICT` kuralına uygun şekilde siler. |
 
 ---
 
@@ -65,5 +78,7 @@ Bu doküman, Fitness Takibi Veritabanı Projesi'nin işlevsel gereksinimlerini (
 | `FR-04`, `BR-02` | `program_activities` | Bileşik `PK(program_id, order_no)`, `FK(program_id)`, `FK(activity_id)` | `sql/01_create_tables.sql` |
 | `FR-05`, `BR-03`, `BR-04` | `activity_details` | `PK(activity_detail_id)`, Bileşik `FK(program_id, order_no)` | `sql/01_create_tables.sql` |
 | `FR-06`, `BR-05` | `meals` | `PK(meal_id)`, `FK(user_id)` | `sql/01_create_tables.sql` |
-| `BR-06` | Tüm ilgili tablolar | MS Access *Validation Rules* + Uygulama Katmanı | `scripts/build_db.ps1` |
-| `FR-07` | Tüm tablolar | `INSERT`, `SELECT`, `UPDATE`, `DELETE` | `sql/02_seed_data.sql`, `sql/queries/` |
+| `BR-06` | Tüm ilgili tablolar | MS Access `Validation Rule` + Uygulama Katmanı | `scripts/build_db.ps1` |
+| `FR-07`, `QS-01`–`QS-04` | Tüm tablolar | `SELECT` (`INNER JOIN`, `LEFT JOIN`, `GROUP BY`, `HAVING`) | `sql/queries/select_queries.sql` |
+| `FR-07`, `QS-05`–`QS-07` | `users`, `workout_programs`, `activity_details` | `UPDATE` + `Validation Rule` doğrulaması | `sql/queries/update_queries.sql` |
+| `FR-07`, `QS-08`–`QS-10` | `meals`, `activity_details`, `program_activities` | `DELETE` + `ON DELETE RESTRICT` | `sql/queries/delete_queries.sql` |
