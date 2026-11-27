@@ -1,5 +1,7 @@
 # Fitness Tracking System
 
+**English** | [Türkçe](./README.tr.md)
+
 A relational database-driven fitness tracking application backed by **Microsoft Access (`.accdb`)**, designed to manage user profiles, personalized workout programs, ordered workout activities, exercise execution logs, and nutrition records.
 
 > **Project Status:** In active development (Core MS Access schema, seed data, automation script, and query scenarios completed; user interface next).
@@ -35,6 +37,7 @@ A relational database-driven fitness tracking application backed by **Microsoft 
 │   ├── en/                 # Translated documentation (English, synced before release)
 │   └── diagrams/           # Final ER and schema diagrams
 ├── scripts/                # Database build, validation, and Access query sync scripts
+│   ├── README.md           # Quick-start commands (TR / EN)
 │   └── build_db.ps1
 ├── sql/                    # Single source of truth for database scripts
 │   ├── 00_drop_tables.sql
@@ -51,7 +54,8 @@ A relational database-driven fitness tracking application backed by **Microsoft 
 
 All architecture, requirements, database design, normalization analysis, and Architecture Decision Records (ADRs) live in [`docs/`](./docs/README.md).
 
-- Documentation Index & Translation Rules: [docs/README.md](./docs/README.md)
+- Documentation Index & Translation Rules: [docs/README.md](./docs/README.md#english)
+- Database Automation Script Guide: [scripts/README.md](./scripts/README.md#english)
 
 ---
 
@@ -85,8 +89,8 @@ All architecture, requirements, database design, normalization analysis, and Arc
 - [x] Data dictionary and SQL naming/constraint finalization
 - [x] Core MS Access SQL scripts (`00_drop_tables.sql`, `01_create_tables.sql`, `02_seed_data.sql`), `scripts/build_db.ps1`, and `.accdb` setup
 - [x] Query scenarios (`sql/queries/`)
-- [ ] External views (`sql/03_views.sql`)
 - [ ] User interface (`src/`)
+- [ ] External views (`sql/03_views.sql`)
 - [ ] English documentation sync (`docs/en/`)
 
 ---
