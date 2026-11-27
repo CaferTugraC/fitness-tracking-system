@@ -2,7 +2,7 @@
 
 A relational database-driven fitness tracking application backed by **Microsoft Access (`.accdb`)**, designed to manage user profiles, personalized workout programs, ordered workout activities, exercise execution logs, and nutrition records.
 
-> **Project Status:** In active development (Core MS Access schema, seed data, and automation script completed; query scenarios next).
+> **Project Status:** In active development (Core MS Access schema, seed data, automation script, and query scenarios completed; user interface next).
 
 ---
 
@@ -41,7 +41,7 @@ A relational database-driven fitness tracking application backed by **Microsoft 
 │   ├── 01_create_tables.sql
 │   ├── 02_seed_data.sql
 │   ├── 03_views.sql        # Planned
-│   └── queries/            # Scenario and verification queries (Planned)
+│   └── queries/            # Scenario and verification queries (`select`, `update`, `delete`)
 └── src/                    # Application source code (Planned)
 ```
 
@@ -84,7 +84,7 @@ All architecture, requirements, database design, normalization analysis, and Arc
 - [x] Core Turkish documentation (`docs/tr/`) and ADR-001
 - [x] Data dictionary and SQL naming/constraint finalization
 - [x] Core MS Access SQL scripts (`00_drop_tables.sql`, `01_create_tables.sql`, `02_seed_data.sql`), `scripts/build_db.ps1`, and `.accdb` setup
-- [ ] Query scenarios (`sql/queries/`)
+- [x] Query scenarios (`sql/queries/`)
 - [ ] External views (`sql/03_views.sql`)
 - [ ] User interface (`src/`)
 - [ ] English documentation sync (`docs/en/`)

@@ -19,11 +19,11 @@ sql/
 ├── 00_drop_tables.sql          # [Sıfırlama] Ters bağımlılık sırasıyla DROP TABLE komutları
 ├── 01_create_tables.sql        # [Kurulum 1] 6 tablonun CREATE TABLE (DDL) tanımları
 ├── 02_seed_data.sql            # [Kurulum 2] Başlangıç ve örnek INSERT verileri (DML)
-├── 03_views.sql                # [Kurulum 3] External Views tanımları (Faz 4'te eklenecek)
-└── queries/                    # [Senaryo ve Test Sorguları — Faz 3'te eklenecek]
-    ├── select_queries.sql      # Kurgulanan SELECT senaryoları
-    ├── update_queries.sql      # Kurgulanan UPDATE senaryoları
-    └── delete_queries.sql      # Kurgulanan DELETE senaryoları
+├── 03_views.sql                # [Kurulum 3] External Views tanımları (Faz 4 — isteğe bağlı)
+└── queries/                    # [Senaryo ve Test Sorguları]
+    ├── select_queries.sql      # Kurgulanan SELECT senaryoları (QS-01..QS-04)
+    ├── update_queries.sql      # Kurgulanan UPDATE senaryoları (QS-05..QS-07)
+    └── delete_queries.sql      # Kurgulanan DELETE senaryoları (QS-08..QS-10)
 scripts/
 └── build_db.ps1                # MS Access DAO (DAO.DBEngine.120) ile kurulum, doğrulama kuralı ve kayıtlı sorgu senkronizasyonu
 ```
@@ -34,9 +34,9 @@ scripts/
 |---|---|---|---|
 | **Faz 1** | Tasarım Kararları ve Dokümantasyon | ER tasarımı, ilişkisel şema, 3NF analizi, temel `docs/tr/` dokümanları, veri sözlüğü ve tasarım kararlarının netleştirilmesi | Tamamlandı |
 | **Faz 2** | Çekirdek Veritabanı Kurulumu | `sql/00_drop_tables.sql`, `01_create_tables.sql`, `02_seed_data.sql`, `scripts/build_db.ps1` ve `.accdb` (tablolar, 10 doğrulama kuralı, 50 sıralı kayıtlı sorgu) kurulumu | Tamamlandı |
-| **Faz 3** | Sorgu Senaryoları ve Testler | Dokümanda `SELECT` / `UPDATE` / `DELETE` senaryolarının kurgulanması ve `sql/queries/` dosyalarının `.accdb` üzerinde doğrulanması | Sıradaki |
+| **Faz 3** | Sorgu Senaryoları ve Testler | [05-sorgu-senaryolari.md](./05-sorgu-senaryolari.md), `sql/queries/` (`4 SELECT`, `3 UPDATE`, `3 DELETE`) ve `.accdb` üzerinde 60 kayıtlı sorgu doğrulaması | Tamamlandı |
+| **Faz 5** | Kullanıcı Arayüzü | `.accdb` veritabanı ile haberleşen temel kullanıcı arayüzünün geliştirilmesi | Sıradaki |
 | **Faz 4** | External Views | External Views (`EV-xx`) gereksinimlerinin belirlenmesi ve `sql/03_views.sql` ile `.accdb`'ye eklenmesi | Planlandı |
-| **Faz 5** | Kullanıcı Arayüzü | `.accdb` (tablolar ve External Views) ile haberleşen kullanıcı arayüzünün geliştirilmesi | Planlandı |
 | **Faz 6** | Çeviri (`docs/en/`) ve Sürüm Hazırlığı | `docs/en/` çevirilerinin senkronize edilmesi, `.accdb` ve dokümantasyonun son doğrulaması | Planlandı |
 
 ## 4. Tasarım Kararları Durumu
