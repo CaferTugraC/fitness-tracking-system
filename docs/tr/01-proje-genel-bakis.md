@@ -36,14 +36,14 @@ sql/
 | **Faz 5** | Kullanıcı Arayüzü | `.accdb` (tablolar ve External Views) ile haberleşen kullanıcı arayüzünün geliştirilmesi | Planlandı |
 | **Faz 6** | Çeviri (`docs/en/`) ve Sürüm Hazırlığı | `docs/en/` çevirilerinin senkronize edilmesi, `.accdb` ve dokümantasyonun son doğrulaması | Planlandı |
 
-## 4. Açık Tasarım Kararları
+## 4. Tasarım Kararları Durumu
 
-SQL ve arayüz aşamasına geçilmeden önce netleştirilecek noktalar:
+SQL ve arayüz aşamaları için alınan ve açık kalan tasarım kararları:
 
-- [ ] SQL tablo ve sütun adlandırma standardı (`snake_case` vs. `PascalCase`)
-- [ ] Birincil anahtarların `AUTOINCREMENT` mı yoksa manuel `INTEGER` mı olacağı
-- [ ] `Yaş` alanının doğrudan mı saklanacağı yoksa türetilmiş nitelik (`Doğum Tarihi` → `Yaş`) olarak mı modelleneceği
-- [ ] Silme politikaları (`ON DELETE CASCADE` vs. `RESTRICT`)
-- [ ] Sütun değer kısıtları (`Yoğunluk`, `Öğün Türü`, `Süre` birimi, `Tarih` tipi)
+- [x] SQL tablo ve sütun adlandırma standardı: İngilizce `snake_case`
+- [x] Birincil anahtar stratejisi: `users.user_id` manuel (`TEXT(20)`), `program_activities` bileşik PK (`LONG`, `INTEGER`), diğer 4 tablo `AUTOINCREMENT`
+- [x] `Yaş` alanı: Senaryoyla uyumlu olarak doğrudan `age` (`INTEGER`) saklanır
+- [x] Silme politikası: Tüm FK'lerde bilinçli olarak `ON DELETE RESTRICT` (kasıtlı toplu silme uygulama katmanında kullanıcı onayıyla yönetilir)
+- [x] Sütun değer kısıtları ve birimler: `intensity_rpe` (`1–10` RPE), `duration_minutes` (dakika), `meal_type` (`Breakfast`, `Lunch`, `Dinner`, `Snack`, `Other`), tarih alanları `DATETIME` — detaylar için bkz. [04-veri-sozlugu.md](./04-veri-sozlugu.md)
 - [ ] External Views kapsamı ve rol yapısı (Faz 4)
 - [ ] Arayüz programlama dili ve platformu (Faz 5)
