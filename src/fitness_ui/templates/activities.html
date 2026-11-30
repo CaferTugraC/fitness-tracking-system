@@ -15,10 +15,12 @@
           <td class="muted mono">{{ a.activity_id }}</td>
           {% if edit_id == a.activity_id %}
           <td colspan="3">
-            <form method="post" action="{{ url_for('activities.rename', activity_id=a.activity_id) }}" class="actions">
-              <input name="activity_name" value="{{ a.activity_name }}" maxlength="100" style="flex:1" autofocus>
-              <button class="btn btn-sm btn-primary">Kaydet</button>
-              <a class="btn btn-sm" href="{{ url_for('activities.list_activities') }}">Vazgeç</a>
+            <form method="post" action="{{ url_for('activities.rename', activity_id=a.activity_id) }}" class="inline-edit">
+              <input name="activity_name" value="{{ a.activity_name }}" maxlength="100" autofocus>
+              <div class="actions">
+                <button class="btn btn-primary">Kaydet</button>
+                <a class="btn" href="{{ url_for('activities.list_activities') }}">Vazgeç</a>
+              </div>
             </form>
           </td>
           {% else %}

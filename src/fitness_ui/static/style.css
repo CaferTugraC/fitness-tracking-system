@@ -110,6 +110,10 @@ main { padding: 28px 36px 60px; max-width: 1180px; width: 100%; min-width: 0; }
 .btn-link.danger { color: var(--danger); }
 .actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 form.inline { display: inline; }
+.inline-edit { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; width: 100%; }
+.inline-edit input, .inline-edit select { flex: 1 1 180px; min-width: 0; padding: 5px 10px; }
+.inline-edit .btn { padding: 5px 12px; }
+.inline-edit .actions { flex-wrap: nowrap; }
 
 table { width: 100%; border-collapse: collapse; }
 th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: middle; }

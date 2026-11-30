@@ -22,14 +22,15 @@
       <li>
         <span class="step-no">{{ s.order_no }}</span>
         {% if edit_step == s.order_no %}
-        <form method="post" action="{{ url_for('programs.edit_step', program_id=program.program_id, order_no=s.order_no) }}" class="actions">
-          <select name="activity_id" style="width:auto">
+        <form method="post" action="{{ url_for('programs.edit_step', program_id=program.program_id, order_no=s.order_no) }}" class="inline-edit" style="grid-column:2 / -1">
+          <select name="activity_id" aria-label="Aktivite">
             {% for a in activities %}<option value="{{ a.activity_id }}" {{ 'selected' if a.activity_id == s.activity_id }}>{{ a.activity_name }}</option>{% endfor %}
           </select>
-          <button class="btn btn-sm btn-primary">Kaydet</button>
-          <a class="btn btn-sm" href="{{ url_for('programs.detail', program_id=program.program_id) }}">Vazgeç</a>
+          <div class="actions">
+            <button class="btn btn-primary">Kaydet</button>
+            <a class="btn" href="{{ url_for('programs.detail', program_id=program.program_id) }}">Vazgeç</a>
+          </div>
         </form>
-        <span></span>
         {% else %}
         <div>
           <b>{{ s.activity_name }}</b>
