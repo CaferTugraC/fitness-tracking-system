@@ -13,7 +13,7 @@
   </div>
 </div>
 
-<div class="stats" style="grid-template-columns:repeat(4,1fr)">
+<div class="stats stats-4">
   <div class="card stat"><div class="label">Seans</div><div class="value">{{ stats.sessions or 0 }}</div></div>
   <div class="card stat"><div class="label">Toplam süre</div><div class="value">{{ stats.minutes or 0 }}<small class="muted" style="font-size:14px"> dk</small></div></div>
   <div class="card stat"><div class="label">Ort. RPE / Maks. nabız</div><div class="value">{{ '%.1f' % stats.avg_rpe if stats.avg_rpe else '–' }}<small class="muted" style="font-size:14px"> / {{ stats.max_hr or '–' }}</small></div></div>
