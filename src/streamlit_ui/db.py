@@ -1,4 +1,5 @@
 """Access (.accdb) erişim katmanı. Tüm SQL değerleri '?' parametresiyle gönderilir."""
+import os
 import re
 from datetime import datetime, time
 from pathlib import Path
@@ -6,8 +7,16 @@ from pathlib import Path
 import pandas as pd
 import pyodbc
 
-DB_PATH = Path(__file__).resolve().parent.parent / "database" / "fitness-tracking-system.accdb"
-CONN_STR = r"DRIVER={Microsoft Access Driver (*.mdb, *.accdb)};" f"DBQ={DB_PATH};"
+REPO_ROOT = Path(__file__).resolve().parents[2]
+DB_PATH = Path(os.environ.get("FTS_DB_PATH", str(REPO_ROOT / "database" / "fitness-tracking-system.accdb")))
+
+
+def _conn_str():
+    driver = next(
+        (d for d in pyodbc.drivers() if "*.accdb" in d.lower()),
+        "Microsoft Access Driver (*.mdb, *.accdb)",
+    )
+    return f"DRIVER={{{driver}}};DBQ={DB_PATH};"
 
 GENDERS = ("Male", "Female", "Other")
 MEAL_TYPES = ("Breakfast", "Lunch", "Dinner", "Snack", "Other")
@@ -33,7 +42,7 @@ def _close(cur, conn):
 def query(sql, params=()):
     conn = cur = None
     try:
-        conn = pyodbc.connect(CONN_STR)
+        conn = pyodbc.connect(_conn_str())
         cur = conn.cursor()
         cur.execute(sql, params)
         cols = [c[0] for c in cur.description]
@@ -47,7 +56,7 @@ def query(sql, params=()):
 def execute(sql, params=(), integrity_msg="Kısıt ihlali: işlem yapılamadı."):
     conn = cur = None
     try:
-        conn = pyodbc.connect(CONN_STR, autocommit=False)
+        conn = pyodbc.connect(_conn_str(), autocommit=False)
         cur = conn.cursor()
         cur.execute(sql, params)
         conn.commit()

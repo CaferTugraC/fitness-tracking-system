@@ -23,7 +23,9 @@ A relational database-driven fitness tracking application backed by **Microsoft 
 
 - **Database:** Microsoft Access (`.accdb`, ACE/Jet SQL)
 - **Schema Design:** Entity-Relationship (ER) modeling, normalized to **3NF / BCNF**
-- **Application UI:** Python 3 + Flask web app (`src/`), connected to the `.accdb` through the 64-bit Access ODBC driver (`pyodbc`)
+- **Application UIs (`src/`):** Two independent Python 3 options connecting to the same `.accdb` via the 64-bit Access ODBC driver (`pyodbc`):
+  - **Flask Web UI (Default):** `src/fitness_ui/` + `src/run.py`
+  - **Streamlit UI (Alternative):** `src/streamlit_ui/`
 
 ---
 
@@ -45,7 +47,11 @@ A relational database-driven fitness tracking application backed by **Microsoft 
 │   ├── 02_seed_data.sql
 │   ├── 03_views.sql        # Optional (with UI)
 │   └── queries/            # Scenario and verification queries (`select`, `update`, `delete`)
-└── src/                    # Flask web UI (fitness_ui package, run.py)
+└── src/                    # Independent user interface options
+    ├── run.py              # Flask UI entry point
+    ├── requirements.txt    # Flask UI dependencies
+    ├── fitness_ui/         # Flask web UI package (default)
+    └── streamlit_ui/       # Streamlit UI (alternative: app.py, db.py, requirements.txt)
 ```
 
 ---
@@ -78,16 +84,34 @@ All architecture, requirements, database design, normalization analysis, and Arc
 
 ### Running the Application
 
-From the repository root:
+The project provides two independent UI options backed by the same `.accdb` database. Close MS Access first (the `.accdb` must not be locked) and create a virtual environment from the repository root:
 
 ```powershell
 py -3 -m venv .venv
+```
+
+#### Option 1: Flask Web UI (Default)
+
+```powershell
 .\.venv\Scripts\python -m pip install -r src\requirements.txt
 .\.venv\Scripts\python src\run.py
 ```
 
-Then open <http://127.0.0.1:5000>. Close MS Access first (the `.accdb` must not be locked).
+Then open <http://127.0.0.1:5000>.
 Optional environment variables: `FTS_DB_PATH` (alternative `.accdb` path), `FTS_PORT`, `FTS_DEBUG=1`.
+
+Screens: dashboard, users (with intentional cascade delete), activity catalog, workout programs with ordered steps, workout logs (date restricted to the program range, steps restricted to the selected program), meals, and the QS-01..QS-04 reports read directly from `sql/queries/select_queries.sql`.
+
+#### Option 2: Streamlit UI (Alternative)
+
+```powershell
+.\.venv\Scripts\python -m pip install -r src\streamlit_ui\requirements.txt
+.\.venv\Scripts\python -m streamlit run src\streamlit_ui\app.py
+```
+
+Then open <http://localhost:8501>. The `FTS_DB_PATH` environment variable is also supported here.
+
+#### Database Connection Check
 
 **Cannot connect to the database?** Run the setup check; it reports the Python bitness, the detected Access ODBC driver and the exact problem with its fix:
 
@@ -96,8 +120,6 @@ Optional environment variables: `FTS_DB_PATH` (alternative `.accdb` path), `FTS_
 ```
 
 The most common cause is a missing Access ODBC driver for your Python bitness: Python and Office must have the same bitness. With no Office/Access, or with 32-bit Office and 64-bit Python, install the 64-bit [Microsoft Access Database Engine 2016](https://www.microsoft.com/en-us/download/details.aspx?id=54920) (`accessdatabaseengine_X64.exe /quiet` if 32-bit Office is installed), or use 32-bit Python.
-
-Screens: dashboard, users (with intentional cascade delete), activity catalog, workout programs with ordered steps, workout logs (date restricted to the program range, steps restricted to the selected program), meals, and the QS-01..QS-04 reports read directly from `sql/queries/select_queries.sql`.
 
 ---
 

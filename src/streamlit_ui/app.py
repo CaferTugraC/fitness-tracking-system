@@ -3,7 +3,10 @@ from datetime import date, datetime, timedelta
 import pandas as pd
 import streamlit as st
 
-import db
+try:
+    from . import db
+except ImportError:
+    import db
 
 st.set_page_config(page_title="Fitness Takip Sistemi", page_icon="🏋️", layout="wide")
 
@@ -196,7 +199,12 @@ with tab_prog:
         with c1:
             sa = pick("Aktivite", activities, "activity_id", lambda r: r["activity_name"],
                       f"step_act_{sp}")
-        so = c2.number_input("Sıra no", 1, 1000, db.next_order_no(sp), key=f"step_ord_{sp}")
+        try:
+            default_ord = db.next_order_no(sp)
+        except db.DBError as e:
+            st.error(str(e))
+            default_ord = 1
+        so = c2.number_input("Sıra no", 1, 1000, default_ord, key=f"step_ord_{sp}")
         c3.write("")
         c3.write("")
         if c3.button("Adım Ekle") and sa is not None:

@@ -23,7 +23,9 @@ Kullanıcı profillerini, kişisel antrenman programlarını, sıralı antrenman
 
 - **Veritabanı:** Microsoft Access (`.accdb`, ACE/Jet SQL)
 - **Şema Tasarımı:** Varlık-İlişki (ER) modellemesi, **3NF / BCNF** seviyesinde normalizasyon
-- **Uygulama Arayüzü:** Python 3 + Flask web uygulaması (`src/`); `.accdb` dosyasına 64-bit Access ODBC sürücüsü (`pyodbc`) ile bağlanır
+- **Uygulama Arayüzleri (`src/`):** Aynı `.accdb` dosyasına 64-bit Access ODBC sürücüsü (`pyodbc`) ile bağlanan iki bağımsız Python 3 seçeneği:
+  - **Flask Web Arayüzü (Varsayılan):** `src/fitness_ui/` + `src/run.py`
+  - **Streamlit Arayüzü (Alternatif):** `src/streamlit_ui/`
 
 ---
 
@@ -45,7 +47,11 @@ Kullanıcı profillerini, kişisel antrenman programlarını, sıralı antrenman
 │   ├── 02_seed_data.sql
 │   ├── 03_views.sql        # İsteğe bağlı (arayüzle birlikte)
 │   └── queries/            # Senaryo ve doğrulama sorguları (select, update, delete)
-└── src/                    # Flask web arayüzü (fitness_ui paketi, run.py)
+└── src/                    # Bağımsız kullanıcı arayüzü seçenekleri
+    ├── run.py              # Flask arayüzü başlatıcısı
+    ├── requirements.txt    # Flask arayüzü bağımlılıkları
+    ├── fitness_ui/         # Flask web arayüzü paketi (varsayılan)
+    └── streamlit_ui/       # Streamlit arayüzü (alternatif: app.py, db.py, requirements.txt)
 ```
 
 ---
@@ -80,16 +86,34 @@ Tüm mimari belgeler, gereksinimler, veritabanı tasarımı, normalizasyon anali
 
 ### Uygulamayı Çalıştırma
 
-Depo kökünden:
+Proje, aynı `.accdb` veritabanına bağlanan iki bağımsız arayüz seçeneği sunar. Önce MS Access'i kapatın (`.accdb` kilitli olmamalı) ve depo kökünden sanal ortam oluşturun:
 
 ```powershell
 py -3 -m venv .venv
+```
+
+#### Seçenek 1: Flask Web Arayüzü (Varsayılan)
+
+```powershell
 .\.venv\Scripts\python -m pip install -r src\requirements.txt
 .\.venv\Scripts\python src\run.py
 ```
 
-Ardından <http://127.0.0.1:5000> adresini açın. Önce MS Access'i kapatın (`.accdb` kilitli olmamalı).
+Ardından <http://127.0.0.1:5000> adresini açın.
 İsteğe bağlı ortam değişkenleri: `FTS_DB_PATH` (farklı `.accdb` yolu), `FTS_PORT`, `FTS_DEBUG=1`.
+
+Ekranlar: panel, kullanıcılar (onaylı kademeli silme), aktivite kataloğu, sıralı adımlarıyla antrenman programları, egzersiz kayıtları (tarih program aralığıyla, adım seçilen programla sınırlı), beslenme ve doğrudan `sql/queries/select_queries.sql` dosyasından okunan QS-01..QS-04 raporları.
+
+#### Seçenek 2: Streamlit Arayüzü (Alternatif)
+
+```powershell
+.\.venv\Scripts\python -m pip install -r src\streamlit_ui\requirements.txt
+.\.venv\Scripts\python -m streamlit run src\streamlit_ui\app.py
+```
+
+Ardından <http://localhost:8501> adresini açın. `FTS_DB_PATH` ortam değişkeni bu seçenekte de desteklenir.
+
+#### Veritabanı Bağlantı Kontrolü
 
 **Veritabanına bağlanılamıyor mu?** Kurulum kontrolünü çalıştırın; Python'un bit sürümünü, bulunan Access ODBC sürücüsünü ve sorunu çözümüyle birlikte yazar:
 
@@ -98,8 +122,6 @@ Ardından <http://127.0.0.1:5000> adresini açın. Önce MS Access'i kapatın (`
 ```
 
 En sık neden, Python'un bit sürümüne uygun Access ODBC sürücüsünün olmamasıdır: Python ile Office aynı bit sürümünde olmalıdır. Office/Access yoksa ya da Office 32-bit, Python 64-bit ise 64-bit [Microsoft Access Database Engine 2016](https://www.microsoft.com/en-us/download/details.aspx?id=54920) kurun (32-bit Office kuruluysa `accessdatabaseengine_X64.exe /quiet` ile) ya da 32-bit Python kullanın.
-
-Ekranlar: panel, kullanıcılar (onaylı kademeli silme), aktivite kataloğu, sıralı adımlarıyla antrenman programları, egzersiz kayıtları (tarih program aralığıyla, adım seçilen programla sınırlı), beslenme ve doğrudan `sql/queries/select_queries.sql` dosyasından okunan QS-01..QS-04 raporları.
 
 ---
 
