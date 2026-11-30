@@ -4,7 +4,7 @@
 {% block content %}
 <div class="page-head">
   <div><h1>Beslenme kayıtları</h1><p>{{ meals | length }} öğün · {{ meals | sum(attribute='calories') }} kcal</p></div>
-  <form class="filter-bar" method="get">{{ user_select(users, user_id, placeholder='Tüm kullanıcılar', submit=True) }}</form>
+  <form class="filter-bar" method="get">{{ user_select(users, user_id, placeholder='Tüm kullanıcılar', submit=True, id='filter_user_id') }}</form>
 </div>
 <div class="grid-side">
   <section class="card table-wrap">
