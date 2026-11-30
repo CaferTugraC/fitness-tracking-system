@@ -68,7 +68,7 @@ Tüm mimari belgeler, gereksinimler, veritabanı tasarımı, normalizasyon anali
 
 ### Veritabanı Kurulumu
 
-1. `database/fitness-tracking-system.accdb` konumunda boş bir Microsoft Access veritabanı oluşturun (Git tarafından yoksayılır).
+1. Depoyu klonlayın. `database/fitness-tracking-system.accdb` dosyası Git tarafından yoksayılır; aşağıdaki betik dosya yoksa onu kendisi oluşturur.
 2. Microsoft Access'i kapatıp proje kök dizininden kurulum betiğini çalıştırın:
    ```powershell
    powershell -ExecutionPolicy Bypass -File .\scripts\build_db.ps1 -Mode Rebuild -CleanQueries
@@ -88,6 +88,8 @@ py -3 -m venv .venv
 
 Ardından <http://127.0.0.1:5000> adresini açın. Önce MS Access'i kapatın (`.accdb` kilitli olmamalı).
 İsteğe bağlı ortam değişkenleri: `FTS_DB_PATH` (farklı `.accdb` yolu), `FTS_PORT`, `FTS_DEBUG=1`.
+
+> **"Data source name not found" hatası mı aldınız?** Python ile Office aynı bit sürümünde olmalıdır. 64-bit Office ile 64-bit Python (varsayılan) kullanın. 32-bit Office varsa 64-bit [Microsoft Access Database Engine](https://www.microsoft.com/en-us/download/details.aspx?id=54920) kurun ya da 32-bit Python kullanın.
 
 Ekranlar: panel, kullanıcılar (onaylı kademeli silme), aktivite kataloğu, sıralı adımlarıyla antrenman programları, egzersiz kayıtları (tarih program aralığıyla, adım seçilen programla sınırlı), beslenme ve doğrudan `sql/queries/select_queries.sql` dosyasından okunan QS-01..QS-04 raporları.
 

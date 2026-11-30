@@ -68,7 +68,7 @@ All architecture, requirements, database design, normalization analysis, and Arc
 
 ### Database Setup
 
-1. Create an empty Microsoft Access database at `database/fitness-tracking-system.accdb` (ignored by Git).
+1. Clone the repository. The database file `database/fitness-tracking-system.accdb` is ignored by Git; the script below creates it if it does not exist.
 2. Close Microsoft Access and run the automated setup script from the repository root:
    ```powershell
    powershell -ExecutionPolicy Bypass -File .\scripts\build_db.ps1 -Mode Rebuild -CleanQueries
@@ -88,6 +88,8 @@ py -3 -m venv .venv
 
 Then open <http://127.0.0.1:5000>. Close MS Access first (the `.accdb` must not be locked).
 Optional environment variables: `FTS_DB_PATH` (alternative `.accdb` path), `FTS_PORT`, `FTS_DEBUG=1`.
+
+> **"Data source name not found" error?** Python and Office must have the same bitness. With 64-bit Office use 64-bit Python (default). With 32-bit Office, either install the 64-bit [Microsoft Access Database Engine](https://www.microsoft.com/en-us/download/details.aspx?id=54920) or use 32-bit Python.
 
 Screens: dashboard, users (with intentional cascade delete), activity catalog, workout programs with ordered steps, workout logs (date restricted to the program range, steps restricted to the selected program), meals, and the QS-01..QS-04 reports read directly from `sql/queries/select_queries.sql`.
 
