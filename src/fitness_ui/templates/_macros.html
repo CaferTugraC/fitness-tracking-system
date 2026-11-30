@@ -1,0 +1,36 @@
+{% macro field(name, label, errors, hint=None, cls='') -%}
+<div class="field {{ cls }} {{ 'has-error' if errors.get(name) }}">
+  <label for="{{ name }}">{{ label }}</label>
+  {{ caller() }}
+  {% if errors.get(name) %}<div class="err">{{ errors[name] }}</div>
+  {% elif hint %}<div class="hint">{{ hint }}</div>{% endif %}
+</div>
+{%- endmacro %}
+
+{% macro rpe(value) -%}
+<span class="rpe" title="RPE {{ value }}/10">{% for i in range(1, 11) %}<i class="{{ 'on' if i <= value }}"></i>{% endfor %}</span>
+<span class="muted" style="font-size:13px">&nbsp;{{ value }}</span>
+{%- endmacro %}
+
+{% macro user_select(users, selected, name='user_id', placeholder='Kullanıcı seçin', submit=False, id=None) -%}
+<select name="{{ name }}" id="{{ id or name }}" {{ 'onchange=this.form.submit()' if submit }}>
+  <option value="">{{ placeholder }}</option>
+  {% for u in users %}<option value="{{ u.user_id }}" {{ 'selected' if u.user_id == selected }}>{{ u.full_name }}</option>{% endfor %}
+</select>
+{%- endmacro %}
+
+{% macro pager(pagination, endpoint) -%}
+{% if pagination.pages > 1 %}
+<nav class="pager" aria-label="Sayfalama">
+  <span class="muted" style="font-size:13px">Sayfa {{ pagination.page }} / {{ pagination.pages }} ({{ pagination.total }} kayıt)</span>
+  <div class="actions">
+    {% if pagination.page > 1 %}
+      <a class="btn btn-sm" href="{{ page_url(endpoint, pagination.page - 1) }}">← Önceki</a>
+    {% endif %}
+    {% if pagination.page < pagination.pages %}
+      <a class="btn btn-sm" href="{{ page_url(endpoint, pagination.page + 1) }}">Sonraki →</a>
+    {% endif %}
+  </div>
+</nav>
+{% endif %}
+{%- endmacro %}

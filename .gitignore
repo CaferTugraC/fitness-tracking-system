@@ -1,3 +1,5 @@
 notes/
 database/*.accdb
 database/*.laccdb
+.venv/
+__pycache__/

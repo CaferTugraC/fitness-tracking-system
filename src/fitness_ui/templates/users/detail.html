@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}{{ user.first_name }} {{ user.last_name }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <div class="crumbs"><a href="{{ url_for('users.list_users') }}">Kullanıcılar</a> / {{ user.first_name }} {{ user.last_name }}</div>
+    <h1>{{ user.first_name }} {{ user.last_name }}</h1>
+    <p class="mono">{{ user.user_id }}</p>
+  </div>
+  <div class="actions">
+    <a class="btn" href="{{ url_for('users.edit_user', user_id=user.user_id) }}">Düzenle</a>
+    <a class="btn btn-danger" href="{{ url_for('users.delete_user', user_id=user.user_id) }}">Sil</a>
+  </div>
+</div>
+
+<div class="stats stats-4">
+  <div class="card stat"><div class="label">Seans</div><div class="value">{{ stats.sessions or 0 }}</div></div>
+  <div class="card stat"><div class="label">Toplam süre</div><div class="value">{{ (stats.minutes or 0) | num }}<small class="muted" style="font-size:14px"> dk</small></div></div>
+  <div class="card stat"><div class="label">Ort. RPE / Maks. nabız</div><div class="value">{{ '%.1f' % stats.avg_rpe if stats.avg_rpe else '–' }}<small class="muted" style="font-size:14px"> / {{ stats.max_hr or '–' }}</small></div></div>
+  <div class="card stat"><div class="label">Kalori alımı</div><div class="value">{{ total_calories }}<small class="muted" style="font-size:14px"> kcal</small></div></div>
+</div>
+
+<div class="grid-side">
+  <div class="stack">
+    <section class="card">
+      <div class="card-head"><h2>Antrenman programları</h2><a class="btn btn-sm btn-primary" href="{{ url_for('programs.new_program', user_id=user.user_id) }}">+ Program</a></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Program</th><th>Tarih aralığı</th><th class="num">Adım</th><th class="num">Kayıt</th></tr></thead>
+        <tbody>
+        {% for p in programs %}
+          <tr>
+            <td><a href="{{ url_for('programs.detail', program_id=p.program_id) }}"><b>{{ p.program_name }}</b></a></td>
+            <td>{{ p.start_date | d }} – {{ p.end_date | d }}</td>
+            <td class="num">{{ p.step_count }}</td>
+            <td class="num">{{ p.log_count }}</td>
+          </tr>
+        {% else %}<tr><td colspan="4" class="empty">Bu kullanıcıya atanmış program yok.</td></tr>{% endfor %}
+        </tbody>
+      </table></div>
+    </section>
+    <section class="card">
+      <div class="card-head"><h2>Beslenme kayıtları</h2><a class="btn btn-sm" href="{{ url_for('meals.list_meals', user_id=user.user_id) }}">+ Öğün</a></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Tarih</th><th>Öğün</th><th class="num">Kalori</th><th></th></tr></thead>
+        <tbody>
+        {% for m in meals %}
+          <tr>
+            <td>{{ m.meal_date | d }}</td>
+            <td><span class="badge warm">{{ m.meal_type | meal }}</span></td>
+            <td class="num">{{ m.calories }} kcal</td>
+            <td class="num"><a href="{{ url_for('meals.edit_meal', meal_id=m.meal_id) }}">Düzenle</a></td>
+          </tr>
+        {% else %}<tr><td colspan="4" class="empty">Beslenme kaydı yok.</td></tr>{% endfor %}
+        </tbody>
+      </table></div>
+    </section>
+  </div>
+  <aside class="card card-body profile">
+    <h2 style="margin-bottom:14px">Profil</h2>
+    <dl>
+      <dt>Yaş</dt><dd>{{ user.age }}</dd>
+      <dt>Cinsiyet</dt><dd>{{ user.gender | gender }}</dd>
+      <dt>Adres</dt><dd>{{ user.address }}</dd>
+    </dl>
+  </aside>
+</div>
+{% endblock %}

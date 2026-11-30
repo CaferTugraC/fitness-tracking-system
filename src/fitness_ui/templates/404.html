@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Sayfa bulunamadı{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <div class="crumbs"><a href="{{ url_for('dashboard.index') }}">Panel</a> / Hata 404</div>
+    <h1>Sayfa veya kayıt bulunamadı</h1>
+    <p>Aradığınız adres mevcut değil ya da ilgili kayıt silinmiş olabilir.</p>
+  </div>
+</div>
+<section class="card card-body" style="max-width:560px">
+  <p style="margin-top:0">Sol menüyü kullanarak diğer sayfalara geçebilir veya ana panele dönebilirsiniz.</p>
+  <div class="actions">
+    <a class="btn btn-primary" href="{{ url_for('dashboard.index') }}">Panele dön</a>
+    <a class="btn" href="{{ url_for('users.list_users') }}">Kullanıcılar</a>
+    <a class="btn" href="{{ url_for('reports.show') }}">Raporlar</a>
+  </div>
+</section>
+{% endblock %}

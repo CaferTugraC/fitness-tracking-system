@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% from "_macros.html" import pager, rpe, user_select %}
+{% block title %}Egzersiz Kayıtları{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Egzersiz kayıtları</h1><p>Program adımlarının gerçekleştirilme geçmişi. {{ pagination.total }} kayıt.</p></div>
+  <div class="actions">
+    <form class="filter-bar" method="get">{{ user_select(users, user_id, placeholder='Tüm kullanıcılar', submit=True) }}</form>
+    <a class="btn btn-primary" href="{{ url_for('logs.new_log', user_id=user_id or None) }}">+ Yeni kayıt</a>
+  </div>
+</div>
+<section class="card table-wrap">
+  <table>
+    <thead><tr><th>Tarih</th><th>Kullanıcı</th><th>Program / Adım</th><th class="num">Süre</th><th>Yoğunluk</th><th class="num">Nabız</th><th class="num">İşlem</th></tr></thead>
+    <tbody>
+    {% for l in logs %}
+      <tr>
+        <td>{{ l.activity_date | d }}</td>
+        <td><a href="{{ url_for('users.detail', user_id=l.user_id) }}">{{ l.full_name }}</a></td>
+        <td><a href="{{ url_for('programs.detail', program_id=l.program_id) }}">{{ l.program_name }}</a><br><span class="muted" style="font-size:13px">{{ l.order_no }}. {{ l.activity_name }}</span></td>
+        <td class="num">{{ l.duration_minutes }} dk</td>
+        <td>{{ rpe(l.intensity_rpe) }}</td>
+        <td class="num">{{ l.heart_rate }} bpm</td>
+        <td class="num"><span class="actions" style="justify-content:flex-end">
+          <a href="{{ url_for('logs.edit_log', log_id=l.activity_detail_id) }}">Düzenle</a>
+          <form class="inline" method="post" action="{{ url_for('logs.delete_log', log_id=l.activity_detail_id) }}" data-confirm="{{ l.activity_date | d }} · {{ l.full_name }} — {{ l.activity_name }} kaydı silinsin mi?">
+            <input type="hidden" name="next" value="{{ request.full_path }}"><button class="btn-link danger">Sil</button>
+          </form></span></td>
+      </tr>
+    {% else %}<tr><td colspan="7" class="empty">Kayıt yok.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+  {{ pager(pagination, 'logs.list_logs') }}
+</section>
+{% endblock %}

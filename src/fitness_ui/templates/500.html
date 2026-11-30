@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Sunucu hatası{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <div class="crumbs"><a href="{{ url_for('dashboard.index') }}">Panel</a> / Hata 500</div>
+    <h1>Beklenmeyen bir hata oluştu</h1>
+    <p>İstek işlenirken sunucu tarafında bir sorun meydana geldi.</p>
+  </div>
+</div>
+<section class="card card-body" style="max-width:560px">
+  <p style="margin-top:0">Sayfayı yenileyebilir veya ana panele dönebilirsiniz.</p>
+  <div class="actions">
+    <a class="btn btn-primary" href="{{ url_for('dashboard.index') }}">Panele dön</a>
+  </div>
+</section>
+{% endblock %}

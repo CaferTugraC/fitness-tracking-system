@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field, user_select %}
+{% block title %}Öğünü düzenle{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><div class="crumbs"><a href="{{ url_for('meals.list_meals') }}">Beslenme</a> / Öğünü düzenle</div><h1>Öğünü düzenle</h1></div>
+</div>
+<form method="post" class="card card-body" style="max-width:720px" novalidate>
+  <div class="form-grid">
+    {% call field('user_id', 'Kullanıcı', errors) %}{{ user_select(users, meal.user_id) }}{% endcall %}
+    {% call field('meal_type', 'Öğün türü', errors) %}
+      <select id="meal_type" name="meal_type">
+        {% for t in meal_types %}<option value="{{ t }}" {{ 'selected' if meal.meal_type == t }}>{{ t | meal }}</option>{% endfor %}
+      </select>
+    {% endcall %}
+    {% call field('calories', 'Kalori (kcal)', errors) %}
+      <input id="calories" name="calories" type="number" min="1" value="{{ meal.calories if meal.calories is not none else '' }}">
+    {% endcall %}
+    {% call field('meal_date', 'Tarih', errors) %}
+      <input id="meal_date" name="meal_date" type="date" value="{{ meal.meal_date | iso }}">
+    {% endcall %}
+  </div>
+  <div class="form-actions">
+    <button class="btn btn-primary" type="submit">Kaydet</button>
+    <a class="btn" href="{{ url_for('meals.list_meals') }}">Vazgeç</a>
+  </div>
+</form>
+{% endblock %}

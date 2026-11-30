@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Silme onayı{% endblock %}
+{% block content %}
+<div class="card" style="max-width:560px">
+  <div class="card-body">
+    <h1 style="font-size:1.3rem">{{ title }}</h1>
+    <p class="muted">Veritabanında tüm ilişkiler <b>ON DELETE RESTRICT</b> ile korunuyor. Onaylarsanız aşağıdaki bağlı kayıtlar alttan üste doğru tek bir işlemde silinir. Bu işlem geri alınamaz.</p>
+    <ul class="impact">
+      {% for label, n in impact %}<li><span>{{ label }}</span><b>{{ n }}</b></li>{% endfor %}
+    </ul>
+    <form method="post" class="form-actions">
+      <button class="btn btn-danger" type="submit">Evet, kalıcı olarak sil</button>
+      <a class="btn" href="{{ cancel_url }}">Vazgeç</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

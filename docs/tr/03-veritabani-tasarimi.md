@@ -101,7 +101,7 @@ Bu doküman, Fitness Takibi Veritabanı Projesi'nin kavramsal (ER), mantıksal (
 
 ## 5. External Views
 
-> **Durum:** Faz 4'te kullanıcı arayüzüyle birlikte isteğe bağlı olarak eklenecektir (`sql/03_views.sql`). Temel veritabanı işlevleri için zorunlu değildir; ancak kullanıcı arayüzünde çok tablolu `JOIN` sorgularını soyutlamak, veri erişimini sadeleştirmek ve bakım kolaylığı sağlamak amacıyla önerilir.
+> **Durum:** Hâlâ **isteğe bağlıdır** ve **henüz uygulanmamıştır** (`sql/03_views.sql` oluşturulmamıştır). Temel veritabanı ve kullanıcı arayüzü işlevleri için zorunlu değildir; ileride arayüzde çok tablolu `JOIN` sorgularını soyutlamak, veri erişimini sadeleştirmek ve bakım kolaylığı sağlamak amacıyla eklenebilir.
 
 ---
 

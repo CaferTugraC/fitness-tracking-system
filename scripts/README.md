@@ -15,7 +15,7 @@ Bu dizin, `sql/` altındaki betikleri tek kaynak alarak Microsoft Access (`.accd
 ### Ön Koşullar
 
 - Windows üzerinde Microsoft Access (veya `DAO.DBEngine.120` sağlayan Microsoft Access Database Engine)
-- `database/fitness-tracking-system.accdb` dosyasının mevcut olması *(dosya yoksa MS Access'te boş bir veritabanı oluşturup bu konuma kaydedip kapatın)*
+- `database/fitness-tracking-system.accdb` dosyası *(yoksa `-Mode Rebuild` onu klasörüyle birlikte otomatik oluşturur; diğer modlar mevcut dosya ister)*
 - Komutlar proje kök dizininden (`VTYS-Fitness`) çalıştırılır
 
 ### Sık Kullanılan Komutlar (Kopyala-Yapıştır)
@@ -70,7 +70,7 @@ This directory contains `build_db.ps1`, a PowerShell automation script that buil
 ### Prerequisites
 
 - Microsoft Access on Windows (or Microsoft Access Database Engine providing `DAO.DBEngine.120`)
-- An existing `database/fitness-tracking-system.accdb` file *(if missing, create an empty database in MS Access, save it to that path, and close Access)*
+- The `database/fitness-tracking-system.accdb` file *(if missing, `-Mode Rebuild` creates it together with its folder; other modes require an existing file)*
 - Run all commands from the repository root (`VTYS-Fitness`)
 
 ### Common Commands (Copy & Paste)

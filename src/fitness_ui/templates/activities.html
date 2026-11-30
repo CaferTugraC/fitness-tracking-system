@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field, pager %}
+{% block title %}Aktivite Kataloğu{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Aktivite kataloğu</h1><p>Programlardan bağımsız, tekrar kullanılabilir hareketler. Programda kullanılan bir aktivite silinemez.</p></div>
+</div>
+<div class="grid-side">
+  <section class="card table-wrap">
+    <table>
+      <thead><tr><th>#</th><th>Aktivite</th><th class="num">Kullanıldığı adım</th><th class="num">İşlem</th></tr></thead>
+      <tbody>
+      {% for a in activities %}
+        <tr>
+          <td class="muted mono">{{ a.activity_id }}</td>
+          {% if edit_id == a.activity_id %}
+          <td colspan="3">
+            <form method="post" action="{{ url_for('activities.rename', activity_id=a.activity_id) }}" class="inline-edit">
+              <input name="activity_name" value="{{ a.activity_name }}" maxlength="100" autofocus>
+              <div class="actions">
+                <button class="btn btn-primary">Kaydet</button>
+                <a class="btn" href="{{ url_for('activities.list_activities') }}">Vazgeç</a>
+              </div>
+            </form>
+          </td>
+          {% else %}
+          <td><b>{{ a.activity_name }}</b></td>
+          <td class="num">{% if a.usage_count %}<span class="badge accent">{{ a.usage_count }}</span>{% else %}<span class="muted">–</span>{% endif %}</td>
+          <td class="num">
+            <span class="actions" style="justify-content:flex-end">
+              <a href="{{ url_for('activities.list_activities', edit=a.activity_id) }}">Yeniden adlandır</a>
+              {% if not a.usage_count %}
+              <form class="inline" method="post" action="{{ url_for('activities.delete', activity_id=a.activity_id) }}" data-confirm="{{ a.activity_name }} aktivitesi silinsin mi?">
+                <button class="btn-link danger">Sil</button>
+              </form>
+              {% endif %}
+            </span>
+          </td>
+          {% endif %}
+        </tr>
+      {% else %}<tr><td colspan="4" class="empty">Katalog boş.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+    {{ pager(pagination, 'activities.list_activities') }}
+  </section>
+  <form method="post" class="card card-body" novalidate>
+    <h2 style="margin-bottom:14px">Yeni aktivite</h2>
+    {% call field('activity_name', 'Aktivite adı', errors, hint='Benzersiz olmalı (ör. Deadlift).') %}
+      <input id="activity_name" name="activity_name" value="{{ values.activity_name or '' }}" maxlength="100">
+    {% endcall %}
+    <div class="form-actions"><button class="btn btn-primary">Kataloğa ekle</button></div>
+  </form>
+</div>
+{% endblock %}
