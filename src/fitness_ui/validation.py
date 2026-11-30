@@ -21,6 +21,9 @@ def _text(form, key, errors, label, max_len):
 
 def _int(form, key, errors, label, lo=None, hi=None):
     raw = (form.get(key) or "").strip()
+    if not raw:
+        errors[key] = f"{label} zorunludur."
+        return None
     try:
         value = int(raw)
     except ValueError:
@@ -36,6 +39,9 @@ def _int(form, key, errors, label, lo=None, hi=None):
 
 def _date(form, key, errors, label):
     raw = (form.get(key) or "").strip()
+    if not raw:
+        errors[key] = f"{label} zorunludur."
+        return None
     try:
         return datetime.strptime(raw, "%Y-%m-%d")
     except ValueError:
@@ -45,7 +51,9 @@ def _date(form, key, errors, label):
 
 def _choice(form, key, errors, label, choices):
     value = form.get(key) or ""
-    if value not in choices:
+    if not value:
+        errors[key] = f"{label} zorunludur."
+    elif value not in choices:
         errors[key] = f"{label} için geçerli bir seçim yapın."
     return value
 
@@ -54,7 +62,9 @@ def clean_user(form, new=True):
     e, v = {}, {}
     if new:
         v["user_id"] = (form.get("user_id") or "").strip()
-        if not re.fullmatch(r"\d{11}", v["user_id"]):
+        if not v["user_id"]:
+            e["user_id"] = "Kimlik numarası zorunludur."
+        elif not re.fullmatch(r"\d{11}", v["user_id"]):
             e["user_id"] = "Kimlik numarası tam 11 haneli olmalıdır."
     v["first_name"] = _text(form, "first_name", e, "Ad", 50)
     v["last_name"] = _text(form, "last_name", e, "Soyad", 50)
