@@ -70,9 +70,11 @@ Tüm mimari belgeler, gereksinimler, veritabanı tasarımı, normalizasyon anali
 
 1. Depoyu klonlayın. `database/fitness-tracking-system.accdb` dosyası Git tarafından yoksayılır; aşağıdaki betik dosya yoksa onu kendisi oluşturur.
 2. Microsoft Access'i kapatıp proje kök dizininden kurulum betiğini çalıştırın:
+
    ```powershell
    powershell -ExecutionPolicy Bypass -File .\scripts\build_db.ps1 -Mode Rebuild -CleanQueries
    ```
+
    Bu komut sırasıyla `sql/00_drop_tables.sql` ve `sql/01_create_tables.sql` dosyalarını çalıştırır, 10 MS Access *Validation Rule* kuralını uygular, `sql/02_seed_data.sql` verilerini yükler ve tüm `-- @query:` sorgularını sıralı olarak Access Sorgular paneline kaydeder.
    *(İsteğe bağlı olarak `sql/` içindeki her komut MS Access SQL Görünümünden el ile tek tek de çalıştırılabilir.)*
 
