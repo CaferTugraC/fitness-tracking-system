@@ -1,0 +1,20 @@
+{% macro field(name, label, errors, hint=None, cls='') -%}
+<div class="field {{ cls }} {{ 'has-error' if errors.get(name) }}">
+  <label for="{{ name }}">{{ label }}</label>
+  {{ caller() }}
+  {% if errors.get(name) %}<div class="err">{{ errors[name] }}</div>
+  {% elif hint %}<div class="hint">{{ hint }}</div>{% endif %}
+</div>
+{%- endmacro %}
+
+{% macro rpe(value) -%}
+<span class="rpe" title="RPE {{ value }}/10">{% for i in range(1, 11) %}<i class="{{ 'on' if i <= value }}"></i>{% endfor %}</span>
+<span class="muted" style="font-size:13px">&nbsp;{{ value }}</span>
+{%- endmacro %}
+
+{% macro user_select(users, selected, name='user_id', placeholder='Kullanıcı seçin', submit=False) -%}
+<select name="{{ name }}" id="{{ name }}" {{ 'onchange=this.form.submit()' if submit }}>
+  <option value="">{{ placeholder }}</option>
+  {% for u in users %}<option value="{{ u.user_id }}" {{ 'selected' if u.user_id == selected }}>{{ u.full_name }}</option>{% endfor %}
+</select>
+{%- endmacro %}

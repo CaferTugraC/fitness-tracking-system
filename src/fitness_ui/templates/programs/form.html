@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field, user_select %}
+{% block title %}{{ 'Yeni program' if new else 'Programı düzenle' }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <div class="crumbs"><a href="{{ url_for('programs.list_programs') }}">Programlar</a> /</div>
+    <h1>{{ 'Yeni antrenman programı' if new else program.program_name }}</h1>
+  </div>
+</div>
+<form method="post" class="card card-body" style="max-width:720px" novalidate>
+  <div class="form-grid">
+    {% call field('program_name', 'Program adı', errors, cls='full') %}
+      <input id="program_name" name="program_name" value="{{ program.program_name or '' }}" maxlength="100" required>
+    {% endcall %}
+    {% call field('user_id', 'Kullanıcı', errors, hint='Her program tek bir kullanıcıya atanır (BR-01).', cls='full') %}
+      {{ user_select(users, program.user_id) }}
+    {% endcall %}
+    {% call field('start_date', 'Başlangıç tarihi', errors) %}
+      <input id="start_date" name="start_date" type="date" value="{{ program.start_date | iso }}" required>
+    {% endcall %}
+    {% call field('end_date', 'Bitiş tarihi', errors, hint='Başlangıçtan önce olamaz.') %}
+      <input id="end_date" name="end_date" type="date" value="{{ program.end_date | iso }}" required>
+    {% endcall %}
+  </div>
+  <div class="form-actions">
+    <button class="btn btn-primary" type="submit">{{ 'Oluştur' if new else 'Kaydet' }}</button>
+    <a class="btn" href="{{ url_for('programs.list_programs') if new else url_for('programs.detail', program_id=program.program_id) }}">Vazgeç</a>
+  </div>
+</form>
+{% endblock %}
+{% block scripts %}
+<script>
+  const s = document.getElementById('start_date'), e = document.getElementById('end_date');
+  const sync = () => { e.min = s.value; };
+  s.addEventListener('change', sync); sync();
+</script>
+{% endblock %}

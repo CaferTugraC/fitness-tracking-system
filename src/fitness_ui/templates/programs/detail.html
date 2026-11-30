@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% from "_macros.html" import rpe %}
+{% block title %}{{ program.program_name }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <div class="crumbs"><a href="{{ url_for('programs.list_programs') }}">Programlar</a> / <a href="{{ url_for('users.detail', user_id=program.user_id) }}">{{ program.full_name }}</a></div>
+    <h1>{{ program.program_name }}</h1>
+    <p>{{ program.start_date | d }} – {{ program.end_date | d }} · {{ steps | length }} adım · {{ logs | length }} kayıt</p>
+  </div>
+  <div class="actions">
+    <a class="btn" href="{{ url_for('programs.edit_program', program_id=program.program_id) }}">Düzenle</a>
+    <a class="btn btn-danger" href="{{ url_for('programs.delete_program', program_id=program.program_id) }}">Sil</a>
+  </div>
+</div>
+
+<div class="grid-side">
+  <section class="card">
+    <div class="card-head"><h2>Sıralı program adımları</h2></div>
+    <ul class="steps">
+      {% for s in steps %}
+      <li>
+        <span class="step-no">{{ s.order_no }}</span>
+        {% if edit_step == s.order_no %}
+        <form method="post" action="{{ url_for('programs.edit_step', program_id=program.program_id, order_no=s.order_no) }}" class="actions">
+          <select name="activity_id" style="width:auto">
+            {% for a in activities %}<option value="{{ a.activity_id }}" {{ 'selected' if a.activity_id == s.activity_id }}>{{ a.activity_name }}</option>{% endfor %}
+          </select>
+          <button class="btn btn-sm btn-primary">Kaydet</button>
+          <a class="btn btn-sm" href="{{ url_for('programs.detail', program_id=program.program_id) }}">Vazgeç</a>
+        </form>
+        <span></span>
+        {% else %}
+        <div>
+          <b>{{ s.activity_name }}</b>
+          {% if s.log_count %}<span class="badge accent">{{ s.log_count }} kayıt</span>{% else %}<span class="badge">kayıt yok</span>{% endif %}
+        </div>
+        <span class="actions">
+          <a class="btn btn-sm" href="{{ url_for('logs.new_log', program_id=program.program_id, order_no=s.order_no, back='program') }}">+ Kayıt</a>
+          {% if not s.log_count %}
+          <a href="{{ url_for('programs.detail', program_id=program.program_id, edit_step=s.order_no) }}">Değiştir</a>
+          <form class="inline" method="post" action="{{ url_for('programs.delete_step', program_id=program.program_id, order_no=s.order_no) }}" onsubmit="return confirm('{{ s.order_no }}. adım silinsin mi?')">
+            <button class="btn-link danger">Sil</button>
+          </form>
+          {% endif %}
+        </span>
+        {% endif %}
+      </li>
+      {% else %}<li style="display:block" class="empty">Henüz adım yok. Sağdaki formdan ilk adımı ekleyin.</li>{% endfor %}
+    </ul>
+  </section>
+
+  <form method="post" action="{{ url_for('programs.add_step', program_id=program.program_id) }}" class="card card-body">
+    <h2 style="margin-bottom:14px">Adım ekle</h2>
+    <div class="field"><label for="order_no">Sıra no</label>
+      <input id="order_no" name="order_no" type="number" min="1" value="{{ next_order }}">
+      <div class="hint">Program içinde benzersiz (BR-02).</div></div>
+    <div class="field" style="margin-top:12px"><label for="activity_id">Aktivite</label>
+      <select id="activity_id" name="activity_id">
+        {% for a in activities %}<option value="{{ a.activity_id }}">{{ a.activity_name }}</option>{% endfor %}
+      </select>
+      <div class="hint">Listede yoksa <a href="{{ url_for('activities.list_activities') }}">kataloğa ekleyin</a>.</div></div>
+    <div class="form-actions"><button class="btn btn-primary">Adımı ekle</button></div>
+  </form>
+</div>
+
+<section class="card" style="margin-top:20px">
+  <div class="card-head"><h2>Egzersiz kayıtları</h2></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Tarih</th><th>Adım</th><th class="num">Süre</th><th>Yoğunluk</th><th class="num">Nabız</th><th class="num">İşlem</th></tr></thead>
+    <tbody>
+    {% for l in logs %}
+      <tr>
+        <td>{{ l.activity_date | d }}</td>
+        <td><span class="muted">{{ l.order_no }}.</span> {{ l.activity_name }}</td>
+        <td class="num">{{ l.duration_minutes }} dk</td>
+        <td>{{ rpe(l.intensity_rpe) }}</td>
+        <td class="num">{{ l.heart_rate }} bpm</td>
+        <td class="num"><span class="actions" style="justify-content:flex-end">
+          <a href="{{ url_for('logs.edit_log', log_id=l.activity_detail_id) }}">Düzenle</a>
+          <form class="inline" method="post" action="{{ url_for('logs.delete_log', log_id=l.activity_detail_id) }}" onsubmit="return confirm('Kayıt silinsin mi?')">
+            <input type="hidden" name="next" value="{{ request.path }}"><button class="btn-link danger">Sil</button>
+          </form></span></td>
+      </tr>
+    {% else %}<tr><td colspan="6" class="empty">Bu program için henüz kayıt yok.</td></tr>{% endfor %}
+    </tbody>
+  </table></div>
+</section>
+{% endblock %}

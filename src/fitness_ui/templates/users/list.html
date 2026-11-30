@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Kullanıcılar{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Kullanıcılar</h1><p>{{ users | length }} kullanıcı</p></div>
+  <div class="actions">
+    <form class="filter-bar" method="get">
+      <input type="search" name="q" value="{{ q }}" placeholder="Ad veya kimlik no ara">
+    </form>
+    <a class="btn btn-primary" href="{{ url_for('users.new_user') }}">+ Yeni kullanıcı</a>
+  </div>
+</div>
+<section class="card table-wrap">
+  <table>
+    <thead><tr><th>Ad Soyad</th><th>Kimlik No</th><th class="num">Yaş</th><th>Cinsiyet</th><th>Adres</th><th class="num">Program</th><th class="num">Öğün</th></tr></thead>
+    <tbody>
+    {% for u in users %}
+      <tr>
+        <td><a href="{{ url_for('users.detail', user_id=u.user_id) }}"><b>{{ u.first_name }} {{ u.last_name }}</b></a></td>
+        <td class="mono">{{ u.user_id }}</td>
+        <td class="num">{{ u.age }}</td>
+        <td>{{ u.gender | gender }}</td>
+        <td class="muted">{{ u.address }}</td>
+        <td class="num">{{ u.program_count }}</td>
+        <td class="num">{{ u.meal_count }}</td>
+      </tr>
+    {% else %}<tr><td colspan="7" class="empty">{{ 'Aramayla eşleşen kullanıcı yok.' if q else 'Henüz kullanıcı yok.' }}</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

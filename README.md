@@ -23,7 +23,7 @@ A relational database-driven fitness tracking application backed by **Microsoft 
 
 - **Database:** Microsoft Access (`.accdb`, ACE/Jet SQL)
 - **Schema Design:** Entity-Relationship (ER) modeling, normalized to **3NF / BCNF**
-- **Application UI:** *TBD*
+- **Application UI:** Python 3 + Flask web app (`src/`), connected to the `.accdb` through the 64-bit Access ODBC driver (`pyodbc`)
 
 ---
 
@@ -45,7 +45,7 @@ A relational database-driven fitness tracking application backed by **Microsoft 
 │   ├── 02_seed_data.sql
 │   ├── 03_views.sql        # Optional (with UI)
 │   └── queries/            # Scenario and verification queries (`select`, `update`, `delete`)
-└── src/                    # Application source code (Planned)
+└── src/                    # Flask web UI (fitness_ui package, run.py)
 ```
 
 ---
@@ -64,7 +64,7 @@ All architecture, requirements, database design, normalization analysis, and Arc
 ### Prerequisites
 
 - Microsoft Access (or Microsoft Access Database Engine for `.accdb` connectivity)
-- *Additional runtime/UI prerequisites will be listed here once the application stack is finalized.*
+- Python 3.10+ (64-bit) and the 64-bit *Microsoft Access Driver (\*.mdb, \*.accdb)* ODBC driver
 
 ### Database Setup
 
@@ -78,7 +78,18 @@ All architecture, requirements, database design, normalization analysis, and Arc
 
 ### Running the Application
 
-*Instructions will be added in the UI implementation phase.*
+From the repository root:
+
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\python -m pip install -r src\requirements.txt
+.\.venv\Scripts\python src\run.py
+```
+
+Then open <http://127.0.0.1:5000>. Close MS Access first (the `.accdb` must not be locked).
+Optional environment variables: `FTS_DB_PATH` (alternative `.accdb` path), `FTS_PORT`, `FTS_DEBUG=1`.
+
+Screens: dashboard, users (with intentional cascade delete), activity catalog, workout programs with ordered steps, workout logs (date restricted to the program range, steps restricted to the selected program), meals, and the QS-01..QS-04 reports read directly from `sql/queries/select_queries.sql`.
 
 ---
 

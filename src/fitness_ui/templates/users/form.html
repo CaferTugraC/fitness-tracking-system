@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field %}
+{% block title %}{{ 'Yeni kullanıcı' if new else 'Kullanıcıyı düzenle' }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <div class="crumbs"><a href="{{ url_for('users.list_users') }}">Kullanıcılar</a> /</div>
+    <h1>{{ 'Yeni kullanıcı' if new else user.first_name ~ ' ' ~ user.last_name }}</h1>
+  </div>
+</div>
+<form method="post" class="card card-body" style="max-width:720px" novalidate>
+  <div class="form-grid">
+    {% call field('user_id', 'Kimlik numarası', errors, hint='11 haneli, sonradan değiştirilemez.' if new else 'Birincil anahtar; değiştirilemez.') %}
+      <input id="user_id" name="user_id" value="{{ user.user_id or '' }}" inputmode="numeric" maxlength="11" pattern="\d{11}" {{ 'readonly' if not new }} required>
+    {% endcall %}
+    {% call field('gender', 'Cinsiyet', errors) %}
+      <select id="gender" name="gender">
+        <option value="">Seçin</option>
+        {% for g in genders %}<option value="{{ g }}" {{ 'selected' if user.gender == g }}>{{ g | gender }}</option>{% endfor %}
+      </select>
+    {% endcall %}
+    {% call field('first_name', 'Ad', errors) %}<input id="first_name" name="first_name" value="{{ user.first_name or '' }}" maxlength="50" required>{% endcall %}
+    {% call field('last_name', 'Soyad', errors) %}<input id="last_name" name="last_name" value="{{ user.last_name or '' }}" maxlength="50" required>{% endcall %}
+    {% call field('age', 'Yaş', errors, hint='1–120') %}<input id="age" name="age" type="number" min="1" max="120" value="{{ user.age if user.age is not none else '' }}" required>{% endcall %}
+    <div></div>
+    {% call field('address', 'Adres', errors, cls='full') %}<input id="address" name="address" value="{{ user.address or '' }}" maxlength="255" required>{% endcall %}
+  </div>
+  <div class="form-actions">
+    <button class="btn btn-primary" type="submit">Kaydet</button>
+    <a class="btn" href="{{ url_for('users.list_users') if new else url_for('users.detail', user_id=user.user_id) }}">Vazgeç</a>
+  </div>
+</form>
+{% endblock %}

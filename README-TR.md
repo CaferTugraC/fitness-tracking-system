@@ -23,7 +23,7 @@ Kullanıcı profillerini, kişisel antrenman programlarını, sıralı antrenman
 
 - **Veritabanı:** Microsoft Access (`.accdb`, ACE/Jet SQL)
 - **Şema Tasarımı:** Varlık-İlişki (ER) modellemesi, **3NF / BCNF** seviyesinde normalizasyon
-- **Uygulama Arayüzü:** *Belirlenecek*
+- **Uygulama Arayüzü:** Python 3 + Flask web uygulaması (`src/`); `.accdb` dosyasına 64-bit Access ODBC sürücüsü (`pyodbc`) ile bağlanır
 
 ---
 
@@ -45,7 +45,7 @@ Kullanıcı profillerini, kişisel antrenman programlarını, sıralı antrenman
 │   ├── 02_seed_data.sql
 │   ├── 03_views.sql        # İsteğe bağlı (arayüzle birlikte)
 │   └── queries/            # Senaryo ve doğrulama sorguları (select, update, delete)
-└── src/                    # Uygulama kaynak kodları (Planlandı)
+└── src/                    # Flask web arayüzü (fitness_ui paketi, run.py)
 ```
 
 ---
@@ -64,7 +64,7 @@ Tüm mimari belgeler, gereksinimler, veritabanı tasarımı, normalizasyon anali
 ### Gereksinimler
 
 - Microsoft Access (veya `.accdb` bağlantısı için Microsoft Access Database Engine)
-- *Uygulama yığını netleştiğinde ek çalışma zamanı/arayüz gereksinimleri buraya eklenecektir.*
+- Python 3.10+ (64-bit) ve 64-bit *Microsoft Access Driver (\*.mdb, \*.accdb)* ODBC sürücüsü
 
 ### Veritabanı Kurulumu
 
@@ -78,7 +78,18 @@ Tüm mimari belgeler, gereksinimler, veritabanı tasarımı, normalizasyon anali
 
 ### Uygulamayı Çalıştırma
 
-*Uygulama arayüzü geliştirme fazında çalıştırma adımları eklenecektir.*
+Depo kökünden:
+
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\python -m pip install -r src\requirements.txt
+.\.venv\Scripts\python src\run.py
+```
+
+Ardından <http://127.0.0.1:5000> adresini açın. Önce MS Access'i kapatın (`.accdb` kilitli olmamalı).
+İsteğe bağlı ortam değişkenleri: `FTS_DB_PATH` (farklı `.accdb` yolu), `FTS_PORT`, `FTS_DEBUG=1`.
+
+Ekranlar: panel, kullanıcılar (onaylı kademeli silme), aktivite kataloğu, sıralı adımlarıyla antrenman programları, egzersiz kayıtları (tarih program aralığıyla, adım seçilen programla sınırlı), beslenme ve doğrudan `sql/queries/select_queries.sql` dosyasından okunan QS-01..QS-04 raporları.
 
 ---
 

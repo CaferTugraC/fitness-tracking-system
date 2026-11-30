@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from "_macros.html" import user_select %}
+{% block title %}Programlar{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Antrenman programları</h1><p>{{ programs | length }} program</p></div>
+  <div class="actions">
+    <form class="filter-bar" method="get">{{ user_select(users, user_id, placeholder='Tüm kullanıcılar', submit=True) }}</form>
+    <a class="btn btn-primary" href="{{ url_for('programs.new_program', user_id=user_id) }}">+ Yeni program</a>
+  </div>
+</div>
+<section class="card table-wrap">
+  <table>
+    <thead><tr><th>Program</th><th>Kullanıcı</th><th>Başlangıç</th><th>Bitiş</th><th class="num">Adım</th><th class="num">Kayıt</th></tr></thead>
+    <tbody>
+    {% for p in programs %}
+      <tr>
+        <td><a href="{{ url_for('programs.detail', program_id=p.program_id) }}"><b>{{ p.program_name }}</b></a></td>
+        <td><a href="{{ url_for('users.detail', user_id=p.user_id) }}">{{ p.full_name }}</a></td>
+        <td>{{ p.start_date | d }}</td>
+        <td>{{ p.end_date | d }}</td>
+        <td class="num">{{ p.step_count }}</td>
+        <td class="num">{{ p.log_count }}</td>
+      </tr>
+    {% else %}<tr><td colspan="6" class="empty">Program yok.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

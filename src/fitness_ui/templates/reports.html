@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Raporlar{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Raporlar</h1><p>Sorgu senaryoları doğrudan <span class="mono">sql/queries/select_queries.sql</span> dosyasından çalıştırılır.</p></div>
+</div>
+<nav class="tabs">
+  {% for r in reports %}<a href="{{ url_for('reports.show', report_id=r.id) }}" class="{{ 'active' if r.id == current.id }}">{{ r.id }}</a>{% endfor %}
+</nav>
+<section class="card">
+  <div class="card-head">
+    <div><h2>{{ current.id }} · {{ current.title }}</h2><div class="muted mono" style="margin-top:2px">{{ current.name }}</div></div>
+    <span class="badge accent">{{ rows | length }} satır</span>
+  </div>
+  <div class="table-wrap"><table>
+    <thead><tr>{% for c in columns %}<th>{{ labels.get(c, c) }}</th>{% endfor %}</tr></thead>
+    <tbody>
+    {% for row in rows %}
+      <tr>{% for c in columns %}{% set v = row[c] %}
+        <td class="{{ 'num' if v is number }}">{% if c == 'user_id' %}<a class="mono" href="{{ url_for('users.detail', user_id=v) }}">{{ v }}</a>{% elif c == 'program_id' %}<a href="{{ url_for('programs.detail', program_id=v) }}">#{{ v }}</a>{% elif v is number and v is not integer %}{{ '%.2f' % v }}{% else %}{{ v | d if v.strftime is defined else v }}{% endif %}</td>
+      {% endfor %}</tr>
+    {% else %}<tr><td colspan="{{ columns | length or 1 }}" class="empty">Sonuç yok.</td></tr>{% endfor %}
+    </tbody>
+  </table></div>
+  <div class="card-body" style="border-top:1px solid var(--border)">
+    <details class="sql"><summary>SQL'i göster</summary><pre>{{ current.sql }}</pre></details>
+  </div>
+</section>
+{% endblock %}
