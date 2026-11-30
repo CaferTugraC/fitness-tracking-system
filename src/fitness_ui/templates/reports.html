@@ -17,7 +17,7 @@
     <tbody>
     {% for row in rows %}
       <tr>{% for c in columns %}{% set v = row[c] %}
-        <td class="{{ 'num' if v is number }}">{% if c == 'user_id' %}<a class="mono" href="{{ url_for('users.detail', user_id=v) }}">{{ v }}</a>{% elif c == 'program_id' %}<a href="{{ url_for('programs.detail', program_id=v) }}">#{{ v }}</a>{% elif v is number and v is not integer %}{{ '%.2f' % v }}{% else %}{{ v | d if v.strftime is defined else v }}{% endif %}</td>
+        <td class="{{ 'num' if v is number }}">{% if c == 'user_id' %}<a class="mono" href="{{ url_for('users.detail', user_id=v) }}">{{ v }}</a>{% elif c == 'program_id' %}<a href="{{ url_for('programs.detail', program_id=v) }}">#{{ v }}</a>{% elif v is number %}{{ v | num }}{% else %}{{ v | d if v.strftime is defined else v }}{% endif %}</td>
       {% endfor %}</tr>
     {% else %}<tr><td colspan="{{ columns | length or 1 }}" class="empty">Sonuç yok.</td></tr>{% endfor %}
     </tbody>

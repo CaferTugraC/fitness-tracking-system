@@ -3,7 +3,7 @@
 {% block content %}
 <div class="page-head">
   <div>
-    <div class="crumbs"><a href="{{ url_for('users.list_users') }}">Kullanıcılar</a> /</div>
+    <div class="crumbs"><a href="{{ url_for('users.list_users') }}">Kullanıcılar</a> / {{ user.first_name }} {{ user.last_name }}</div>
     <h1>{{ user.first_name }} {{ user.last_name }}</h1>
     <p class="mono">{{ user.user_id }}</p>
   </div>
@@ -15,7 +15,7 @@
 
 <div class="stats stats-4">
   <div class="card stat"><div class="label">Seans</div><div class="value">{{ stats.sessions or 0 }}</div></div>
-  <div class="card stat"><div class="label">Toplam süre</div><div class="value">{{ stats.minutes or 0 }}<small class="muted" style="font-size:14px"> dk</small></div></div>
+  <div class="card stat"><div class="label">Toplam süre</div><div class="value">{{ (stats.minutes or 0) | num }}<small class="muted" style="font-size:14px"> dk</small></div></div>
   <div class="card stat"><div class="label">Ort. RPE / Maks. nabız</div><div class="value">{{ '%.1f' % stats.avg_rpe if stats.avg_rpe else '–' }}<small class="muted" style="font-size:14px"> / {{ stats.max_hr or '–' }}</small></div></div>
   <div class="card stat"><div class="label">Kalori alımı</div><div class="value">{{ total_calories }}<small class="muted" style="font-size:14px"> kcal</small></div></div>
 </div>

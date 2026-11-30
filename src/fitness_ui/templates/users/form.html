@@ -4,7 +4,7 @@
 {% block content %}
 <div class="page-head">
   <div>
-    <div class="crumbs"><a href="{{ url_for('users.list_users') }}">Kullanıcılar</a> /</div>
+    <div class="crumbs"><a href="{{ url_for('users.list_users') }}">Kullanıcılar</a> / {% if new %}Yeni kullanıcı{% else %}<a href="{{ url_for('users.detail', user_id=user.user_id) }}">{{ user.first_name }} {{ user.last_name }}</a> / Düzenle{% endif %}</div>
     <h1>{{ 'Yeni kullanıcı' if new else user.first_name ~ ' ' ~ user.last_name }}</h1>
   </div>
 </div>

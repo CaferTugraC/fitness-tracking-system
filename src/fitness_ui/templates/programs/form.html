@@ -4,7 +4,7 @@
 {% block content %}
 <div class="page-head">
   <div>
-    <div class="crumbs"><a href="{{ url_for('programs.list_programs') }}">Programlar</a> /</div>
+    <div class="crumbs"><a href="{{ url_for('programs.list_programs') }}">Programlar</a> / {% if new %}Yeni program{% else %}<a href="{{ url_for('programs.detail', program_id=program.program_id) }}">{{ program.program_name }}</a> / Düzenle{% endif %}</div>
     <h1>{{ 'Yeni antrenman programı' if new else program.program_name }}</h1>
   </div>
 </div>

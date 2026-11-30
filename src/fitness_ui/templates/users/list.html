@@ -1,8 +1,9 @@
 {% extends "base.html" %}
+{% from "_macros.html" import pager %}
 {% block title %}Kullanıcılar{% endblock %}
 {% block content %}
 <div class="page-head">
-  <div><h1>Kullanıcılar</h1><p>{{ users | length }} kullanıcı</p></div>
+  <div><h1>Kullanıcılar</h1><p>{{ pagination.total }} kullanıcı</p></div>
   <div class="actions">
     <form class="filter-bar" method="get">
       <input type="search" name="q" value="{{ q }}" placeholder="Ad veya kimlik no ara">
@@ -27,5 +28,6 @@
     {% else %}<tr><td colspan="7" class="empty">{{ 'Aramayla eşleşen kullanıcı yok.' if q else 'Henüz kullanıcı yok.' }}</td></tr>{% endfor %}
     </tbody>
   </table>
+  {{ pager(pagination, 'users.list_users') }}
 </section>
 {% endblock %}

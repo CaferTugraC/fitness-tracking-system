@@ -2,7 +2,7 @@ from flask import Blueprint, abort, flash, redirect, render_template, request, u
 
 from ..db import execute, last_identity, query, scalar
 from ..validation import clean_program, clean_step
-from . import run_write, user_options
+from . import paginate, run_write, user_options
 
 bp = Blueprint("programs", __name__, url_prefix="/programs")
 
@@ -34,8 +34,9 @@ def list_programs():
         sql += " WHERE wp.user_id = ?"
         params = (user_id,)
     sql += " ORDER BY wp.start_date DESC, wp.program_id DESC"
+    programs, pagination = paginate(query(sql, params), request.args.get("page", type=int, default=1))
     return render_template(
-        "programs/list.html", programs=query(sql, params), users=user_options(), user_id=user_id
+        "programs/list.html", programs=programs, pagination=pagination, users=user_options(), user_id=user_id
     )
 
 

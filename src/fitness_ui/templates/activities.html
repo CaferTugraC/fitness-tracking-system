@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_macros.html" import field %}
+{% from "_macros.html" import field, pager %}
 {% block title %}Aktivite Kataloğu{% endblock %}
 {% block content %}
 <div class="page-head">
@@ -30,7 +30,7 @@
             <span class="actions" style="justify-content:flex-end">
               <a href="{{ url_for('activities.list_activities', edit=a.activity_id) }}">Yeniden adlandır</a>
               {% if not a.usage_count %}
-              <form class="inline" method="post" action="{{ url_for('activities.delete', activity_id=a.activity_id) }}" onsubmit="return confirm('{{ a.activity_name }} silinsin mi?')">
+              <form class="inline" method="post" action="{{ url_for('activities.delete', activity_id=a.activity_id) }}" data-confirm="{{ a.activity_name }} aktivitesi silinsin mi?">
                 <button class="btn-link danger">Sil</button>
               </form>
               {% endif %}
@@ -41,6 +41,7 @@
       {% else %}<tr><td colspan="4" class="empty">Katalog boş.</td></tr>{% endfor %}
       </tbody>
     </table>
+    {{ pager(pagination, 'activities.list_activities') }}
   </section>
   <form method="post" class="card card-body" novalidate>
     <h2 style="margin-bottom:14px">Yeni aktivite</h2>

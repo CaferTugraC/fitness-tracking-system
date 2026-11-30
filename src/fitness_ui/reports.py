@@ -9,12 +9,23 @@ from pathlib import Path
 _QS = re.compile(r"^--\s*(QS-\d+):\s*(.+)$")
 _NAME = re.compile(r"^--\s*@query:\s*(\S+)")
 
+REPORT_TITLES_TR = {
+    "QS-01": "Kullanıcıların antrenman programları ve sıralı aktivite planları (4 tablolu JOIN)",
+    "QS-02": "Kasım 2026 kullanıcı bazlı tamamlanan antrenman özeti (bileşik FK JOIN + GROUP BY)",
+    "QS-03": "1000 kcal ve üzeri günlük kalori alım toplamları (GROUP BY + HAVING)",
+    "QS-04": "Henüz egzersiz kaydı girilmemiş planlı program adımları (LEFT JOIN + IS NULL)",
+}
+
 
 def load_reports(sql_file: Path):
     reports, current, buf = [], {}, []
     for line in sql_file.read_text(encoding="utf-8").splitlines():
         if m := _QS.match(line):
-            current = {"id": m.group(1), "title": m.group(2).strip()}
+            report_id = m.group(1)
+            current = {
+                "id": report_id,
+                "title": REPORT_TITLES_TR.get(report_id, m.group(2).strip()),
+            }
             continue
         if m := _NAME.match(line):
             current["name"] = m.group(1)

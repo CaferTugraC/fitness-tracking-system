@@ -16,7 +16,7 @@ def index():
     }
     workload = query(
         """
-        SELECT u.user_id, u.first_name & ' ' & u.last_name AS full_name,
+        SELECT TOP 10 u.user_id, u.first_name & ' ' & u.last_name AS full_name,
                COUNT(ad.activity_detail_id) AS sessions,
                SUM(ad.duration_minutes) AS minutes,
                AVG(ad.intensity_rpe) AS avg_rpe
@@ -31,7 +31,7 @@ def index():
     )
     calories = query(
         """
-        SELECT u.user_id, u.first_name & ' ' & u.last_name AS full_name,
+        SELECT TOP 10 u.user_id, u.first_name & ' ' & u.last_name AS full_name,
                SUM(m.calories) AS total, COUNT(m.meal_id) AS meal_count
         FROM users AS u INNER JOIN meals AS m ON u.user_id = m.user_id
         GROUP BY u.user_id, u.first_name, u.last_name

@@ -11,6 +11,14 @@ def user_options():
     )
 
 
+def paginate(items, page=1, per_page=20):
+    total = len(items)
+    pages = max(1, (total + per_page - 1) // per_page)
+    page = max(1, min(page or 1, pages))
+    start = (page - 1) * per_page
+    return items[start : start + per_page], {"page": page, "pages": pages, "total": total}
+
+
 def run_write(fn, success_message):
     """Run ``fn`` inside a transaction; flash the outcome. Returns True on success."""
     try:

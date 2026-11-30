@@ -18,3 +18,19 @@
   {% for u in users %}<option value="{{ u.user_id }}" {{ 'selected' if u.user_id == selected }}>{{ u.full_name }}</option>{% endfor %}
 </select>
 {%- endmacro %}
+
+{% macro pager(pagination, endpoint) -%}
+{% if pagination.pages > 1 %}
+<nav class="pager" aria-label="Sayfalama">
+  <span class="muted" style="font-size:13px">Sayfa {{ pagination.page }} / {{ pagination.pages }} ({{ pagination.total }} kayıt)</span>
+  <div class="actions">
+    {% if pagination.page > 1 %}
+      <a class="btn btn-sm" href="{{ page_url(endpoint, pagination.page - 1) }}">← Önceki</a>
+    {% endif %}
+    {% if pagination.page < pagination.pages %}
+      <a class="btn btn-sm" href="{{ page_url(endpoint, pagination.page + 1) }}">Sonraki →</a>
+    {% endif %}
+  </div>
+</nav>
+{% endif %}
+{%- endmacro %}

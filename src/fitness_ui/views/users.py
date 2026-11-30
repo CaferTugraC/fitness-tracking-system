@@ -2,7 +2,7 @@ from flask import Blueprint, abort, redirect, render_template, request, url_for
 
 from ..db import execute, query
 from ..validation import GENDERS, clean_user
-from . import run_write
+from . import paginate, run_write
 
 bp = Blueprint("users", __name__, url_prefix="/users")
 
@@ -28,7 +28,8 @@ def list_users():
         sql += " WHERE u.first_name & ' ' & u.last_name LIKE ? OR u.user_id LIKE ?"
         params = (f"%{q}%", f"%{q}%")
     sql += " ORDER BY u.first_name, u.last_name"
-    return render_template("users/list.html", users=query(sql, params), q=q)
+    users, pagination = paginate(query(sql, params), request.args.get("page", type=int, default=1))
+    return render_template("users/list.html", users=users, pagination=pagination, q=q)
 
 
 @bp.route("/new", methods=["GET", "POST"])

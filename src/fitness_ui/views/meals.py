@@ -4,7 +4,7 @@ from flask import Blueprint, abort, redirect, render_template, request, url_for
 
 from ..db import execute, query
 from ..validation import MEAL_TYPES, clean_meal
-from . import run_write, user_options
+from . import paginate, run_write, user_options
 
 bp = Blueprint("meals", __name__, url_prefix="/meals")
 
@@ -23,7 +23,7 @@ def list_meals():
             ),
             "Öğün kaydedildi.",
         ):
-            return redirect(url_for("meals.list_meals", user_id=user_id))
+            return redirect(url_for("meals.list_meals", user_id=values["user_id"] if user_id else None))
     sql = (
         "SELECT m.*, u.first_name & ' ' & u.last_name AS full_name "
         "FROM meals AS m INNER JOIN users AS u ON m.user_id = u.user_id"
@@ -33,15 +33,24 @@ def list_meals():
         sql += " WHERE m.user_id = ?"
         params = (user_id,)
     sql += " ORDER BY m.meal_date DESC, m.meal_id DESC"
-    meals = query(sql, params)
+    all_meals = query(sql, params)
 
     daily = {}
-    for m in meals:
-        key = (m["meal_date"], m["full_name"])
+    for m in all_meals:
+        key = (m["meal_date"], m["user_id"])
         daily[key] = daily.get(key, 0) + m["calories"]
+    meals, pagination = paginate(all_meals, request.args.get("page", type=int, default=1))
     return render_template(
-        "meals/list.html", meals=meals, users=user_options(), user_id=user_id,
-        values=values, errors=errors, meal_types=MEAL_TYPES, daily=daily,
+        "meals/list.html",
+        meals=meals,
+        pagination=pagination,
+        total_calories=sum(m["calories"] for m in all_meals),
+        users=user_options(),
+        user_id=user_id,
+        values=values,
+        errors=errors,
+        meal_types=MEAL_TYPES,
+        daily=daily,
     )
 
 

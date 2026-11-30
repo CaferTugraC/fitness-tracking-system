@@ -1,9 +1,9 @@
 {% extends "base.html" %}
-{% from "_macros.html" import user_select %}
+{% from "_macros.html" import pager, user_select %}
 {% block title %}Programlar{% endblock %}
 {% block content %}
 <div class="page-head">
-  <div><h1>Antrenman programları</h1><p>{{ programs | length }} program</p></div>
+  <div><h1>Antrenman programları</h1><p>{{ pagination.total }} program</p></div>
   <div class="actions">
     <form class="filter-bar" method="get">{{ user_select(users, user_id, placeholder='Tüm kullanıcılar', submit=True) }}</form>
     <a class="btn btn-primary" href="{{ url_for('programs.new_program', user_id=user_id) }}">+ Yeni program</a>
@@ -25,5 +25,6 @@
     {% else %}<tr><td colspan="6" class="empty">Program yok.</td></tr>{% endfor %}
     </tbody>
   </table>
+  {{ pager(pagination, 'programs.list_programs') }}
 </section>
 {% endblock %}

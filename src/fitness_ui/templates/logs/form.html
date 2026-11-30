@@ -4,13 +4,14 @@
 {% block content %}
 <div class="page-head">
   <div>
-    <div class="crumbs"><a href="{{ url_for('logs.list_logs') }}">Egzersiz kayıtları</a> /</div>
+    <div class="crumbs"><a href="{{ url_for('logs.list_logs') }}">Egzersiz kayıtları</a> / {{ 'Yeni kayıt' if new else 'Düzenle' }}</div>
     <h1>{{ 'Yeni egzersiz kaydı' if new else 'Egzersiz kaydını düzenle' }}</h1>
     {% if not new %}<p>{{ log.full_name }} · {{ log.program_name }} · {{ log.order_no }}. {{ log.activity_name }}</p>{% endif %}
   </div>
 </div>
 <form method="post" class="card card-body" style="max-width:720px" novalidate>
   <input type="hidden" name="back" value="{{ back }}">
+  <input type="hidden" name="user_id" value="{{ user_id or '' }}">
   <div class="form-grid">
     {% if new %}
     {% call field('program_id', 'Program', errors, hint='Yalnızca programda tanımlı adımlar kaydedilebilir (BR-03).', cls='full') %}
@@ -41,7 +42,7 @@
   </div>
   <div class="form-actions">
     <button class="btn btn-primary" type="submit">Kaydet</button>
-    <a class="btn" href="{{ url_for('programs.detail', program_id=log.program_id) if log.program_id else url_for('logs.list_logs') }}">Vazgeç</a>
+    <a class="btn" href="{{ url_for('programs.detail', program_id=log.program_id) if (not new or back == 'program') and log.program_id else url_for('logs.list_logs', user_id=user_id or None) }}">Vazgeç</a>
   </div>
 </form>
 {% endblock %}

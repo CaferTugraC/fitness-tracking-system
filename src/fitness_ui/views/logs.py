@@ -3,7 +3,7 @@ from flask import Blueprint, abort, redirect, render_template, request, url_for
 
 from ..db import execute, query
 from ..validation import clean_log
-from . import run_write, user_options
+from . import paginate, run_write, user_options
 
 bp = Blueprint("logs", __name__, url_prefix="/logs")
 
@@ -39,6 +39,7 @@ def _program_catalog():
     return [
         {
             "id": p["program_id"],
+            "user_id": p["user_id"],
             "label": f"{p['full_name']} — {p['program_name']}",
             "start": p["start_date"].strftime("%Y-%m-%d"),
             "end": p["end_date"].strftime("%Y-%m-%d"),
@@ -60,15 +61,24 @@ def list_logs():
         sql += " WHERE wp.user_id = ?"
         params = (user_id,)
     sql += " ORDER BY ad.activity_date DESC, ad.activity_detail_id DESC"
-    return render_template("logs/list.html", logs=query(sql, params), users=user_options(), user_id=user_id)
+    logs, pagination = paginate(query(sql, params), request.args.get("page", type=int, default=1))
+    return render_template(
+        "logs/list.html", logs=logs, pagination=pagination, users=user_options(), user_id=user_id
+    )
 
 
 @bp.route("/new", methods=["GET", "POST"])
 def new_log():
+    user_id = request.values.get("user_id") or ""
+    catalog = _program_catalog()
     values = {
         "program_id": request.args.get("program_id", type=int),
         "order_no": request.args.get("order_no", type=int),
     }
+    if request.method == "GET" and user_id and not values["program_id"]:
+        match = next((p for p in catalog if p["user_id"] == user_id), None)
+        if match:
+            values["program_id"] = match["id"]
     errors = {}
     if request.method == "POST":
         program_id = request.form.get("program_id", type=int)
@@ -95,10 +105,10 @@ def new_log():
         ):
             if request.form.get("back") == "program":
                 return redirect(url_for("programs.detail", program_id=program_id))
-            return redirect(url_for("logs.list_logs"))
+            return redirect(url_for("logs.list_logs", user_id=user_id or None))
     return render_template(
-        "logs/form.html", log=values, errors=errors, catalog=_program_catalog(), new=True,
-        back=request.values.get("back", ""),
+        "logs/form.html", log=values, errors=errors, catalog=catalog, new=True,
+        back=request.values.get("back", ""), user_id=user_id,
     )
 
 

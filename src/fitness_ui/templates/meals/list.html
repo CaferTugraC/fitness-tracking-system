@@ -1,9 +1,9 @@
 {% extends "base.html" %}
-{% from "_macros.html" import field, user_select %}
+{% from "_macros.html" import field, pager, user_select %}
 {% block title %}Beslenme{% endblock %}
 {% block content %}
 <div class="page-head">
-  <div><h1>Beslenme kayıtları</h1><p>{{ meals | length }} öğün · {{ meals | sum(attribute='calories') }} kcal</p></div>
+  <div><h1>Beslenme kayıtları</h1><p>{{ pagination.total }} öğün · {{ total_calories }} kcal</p></div>
   <form class="filter-bar" method="get">{{ user_select(users, user_id, placeholder='Tüm kullanıcılar', submit=True, id='filter_user_id') }}</form>
 </div>
 <div class="grid-side">
@@ -12,7 +12,7 @@
       <thead><tr><th>Tarih</th><th>Kullanıcı</th><th>Öğün</th><th class="num">Kalori</th><th class="num">Günlük toplam</th><th class="num">İşlem</th></tr></thead>
       <tbody>
       {% for m in meals %}
-        {% set day_total = daily[(m.meal_date, m.full_name)] %}
+        {% set day_total = daily[(m.meal_date, m.user_id)] %}
         <tr>
           <td>{{ m.meal_date | d }}</td>
           <td><a href="{{ url_for('users.detail', user_id=m.user_id) }}">{{ m.full_name }}</a></td>
@@ -21,13 +21,14 @@
           <td class="num {{ '' if day_total >= 1000 else 'muted' }}">{{ day_total }}</td>
           <td class="num"><span class="actions" style="justify-content:flex-end">
             <a href="{{ url_for('meals.edit_meal', meal_id=m.meal_id) }}">Düzenle</a>
-            <form class="inline" method="post" action="{{ url_for('meals.delete_meal', meal_id=m.meal_id) }}" onsubmit="return confirm('Öğün silinsin mi?')">
+            <form class="inline" method="post" action="{{ url_for('meals.delete_meal', meal_id=m.meal_id) }}" data-confirm="{{ m.meal_date | d }} · {{ m.full_name }} ({{ m.meal_type | meal }}, {{ m.calories }} kcal) öğünü silinsin mi?">
               <input type="hidden" name="next" value="{{ request.full_path }}"><button class="btn-link danger">Sil</button>
             </form></span></td>
         </tr>
       {% else %}<tr><td colspan="6" class="empty">Beslenme kaydı yok.</td></tr>{% endfor %}
       </tbody>
     </table>
+    {{ pager(pagination, 'meals.list_meals') }}
   </section>
   <form method="post" class="card card-body" novalidate>
     <h2 style="margin-bottom:14px">Öğün ekle</h2>

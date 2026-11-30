@@ -2,7 +2,7 @@ from flask import Blueprint, flash, redirect, render_template, request, url_for
 
 from ..db import execute, query
 from ..validation import clean_activity
-from . import run_write
+from . import paginate, run_write
 
 bp = Blueprint("activities", __name__, url_prefix="/activities")
 
@@ -17,16 +17,24 @@ def list_activities():
             f"'{values['activity_name']}' kataloğa eklendi.",
         ):
             return redirect(url_for("activities.list_activities"))
-    activities = query(
-        """
-        SELECT a.activity_id, a.activity_name,
-            (SELECT COUNT(*) FROM program_activities AS pa WHERE pa.activity_id = a.activity_id) AS usage_count
-        FROM activities AS a ORDER BY a.activity_name
-        """
+    activities, pagination = paginate(
+        query(
+            """
+            SELECT a.activity_id, a.activity_name,
+                (SELECT COUNT(*) FROM program_activities AS pa WHERE pa.activity_id = a.activity_id) AS usage_count
+            FROM activities AS a ORDER BY a.activity_name
+            """
+        ),
+        request.args.get("page", type=int, default=1),
     )
     edit_id = request.args.get("edit", type=int)
     return render_template(
-        "activities.html", activities=activities, errors=errors, values=values, edit_id=edit_id
+        "activities.html",
+        activities=activities,
+        pagination=pagination,
+        errors=errors,
+        values=values,
+        edit_id=edit_id,
     )
 
 
