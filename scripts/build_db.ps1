@@ -44,8 +44,12 @@ $RepoRoot = Resolve-Path (Join-Path $PSScriptRoot "..")
 $SqlDir   = Join-Path $RepoRoot "sql"
 $ResolvedDbPath = [System.IO.Path]::GetFullPath($DbPath)
 
+$CreateNewDb = $false
 if (-not (Test-Path $ResolvedDbPath)) {
-    throw "Database file not found: $ResolvedDbPath"
+    if ($Mode -ne "Rebuild") {
+        throw "Database file not found: $ResolvedDbPath (run with -Mode Rebuild to create it)"
+    }
+    $CreateNewDb = $true
 }
 
 function Get-NamedSqlStatements {
@@ -100,6 +104,9 @@ function Test-QueryExists {
 
 function Apply-ValidationRules {
     param($Db)
+
+    # Tables created via DDL in this session are not visible until the collection is refreshed.
+    $Db.TableDefs.Refresh()
 
     $fieldRules = @(
         @{ Table = "users";              Field = "user_id";          Rule = 'Like "###########"';                                Text = "User ID must be exactly 11 digits." },
@@ -182,7 +189,15 @@ $db  = $null
 
 try {
     $dao = New-Object -ComObject "DAO.DBEngine.120"
-    $db  = $dao.OpenDatabase($ResolvedDbPath)
+    if ($CreateNewDb) {
+        $dbDir = Split-Path -Parent $ResolvedDbPath
+        if (-not (Test-Path $dbDir)) { New-Item -ItemType Directory -Path $dbDir | Out-Null }
+        # dbLangGeneral locale; DAO.DBEngine.120 creates the .accdb (ACE) format by default.
+        $db = $dao.CreateDatabase($ResolvedDbPath, ";LANGID=0x0409;CP=1252;COUNTRY=0")
+        Write-Host "==> Created new empty database: $ResolvedDbPath" -ForegroundColor Cyan
+    } else {
+        $db = $dao.OpenDatabase($ResolvedDbPath)
+    }
 
     if ($Mode -eq "Rebuild") {
         Write-Host "==> Running 00_drop_tables.sql (dropping existing project tables)..." -ForegroundColor Cyan

@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Hata{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Bir sorun oluştu</h1></div></div>
+<div class="flash error" style="white-space:pre-line">{{ message }}</div>
+<p class="muted">Kurulumu kontrol etmek için depo kökünde <span class="mono">.\.venv\Scripts\python src\run.py --check</span> çalıştırın.</p>
+{% endblock %}

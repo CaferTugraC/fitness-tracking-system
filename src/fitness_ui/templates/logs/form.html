@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field %}
+{% block title %}{{ 'Yeni egzersiz kaydı' if new else 'Kaydı düzenle' }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <div class="crumbs"><a href="{{ url_for('logs.list_logs') }}">Egzersiz kayıtları</a> / {{ 'Yeni kayıt' if new else 'Düzenle' }}</div>
+    <h1>{{ 'Yeni egzersiz kaydı' if new else 'Egzersiz kaydını düzenle' }}</h1>
+    {% if not new %}<p>{{ log.full_name }} · {{ log.program_name }} · {{ log.order_no }}. {{ log.activity_name }}</p>{% endif %}
+  </div>
+</div>
+<form method="post" class="card card-body" style="max-width:720px" novalidate>
+  <input type="hidden" name="back" value="{{ back }}">
+  <input type="hidden" name="user_id" value="{{ user_id or '' }}">
+  <div class="form-grid">
+    {% if new %}
+    {% call field('program_id', 'Program', errors, hint='Yalnızca programda tanımlı adımlar kaydedilebilir (BR-03).', cls='full') %}
+      <select id="program_id" name="program_id">
+        <option value="">Program seçin</option>
+        {% for p in catalog %}<option value="{{ p.id }}" {{ 'selected' if p.id == log.program_id }}>{{ p.label }}</option>{% endfor %}
+      </select>
+    {% endcall %}
+    {% call field('order_no', 'Adım', errors, cls='full') %}
+      <select id="order_no" name="order_no"></select>
+    {% endcall %}
+    {% endif %}
+    {% call field('activity_date', 'Tarih', errors, hint='Program tarih aralığında olmalı.') %}
+      <input id="activity_date" name="activity_date" type="date" value="{{ log.activity_date | iso }}">
+    {% endcall %}
+    {% call field('duration_minutes', 'Süre (dakika)', errors) %}
+      <input id="duration_minutes" name="duration_minutes" type="number" min="1" value="{{ log.duration_minutes if log.duration_minutes is not none else '' }}">
+    {% endcall %}
+    {% call field('intensity_rpe', 'Yoğunluk (RPE 1–10)', errors) %}
+      <div class="actions" style="flex-wrap:nowrap">
+        <input id="intensity_rpe" name="intensity_rpe" type="range" min="1" max="10" value="{{ log.intensity_rpe or 5 }}">
+        <output class="rpe-out" for="intensity_rpe" id="rpe_out">{{ log.intensity_rpe or 5 }}</output>
+      </div>
+    {% endcall %}
+    {% call field('heart_rate', 'Kalp atış hızı (bpm)', errors, hint='1–250') %}
+      <input id="heart_rate" name="heart_rate" type="number" min="1" max="250" value="{{ log.heart_rate if log.heart_rate is not none else '' }}">
+    {% endcall %}
+  </div>
+  <div class="form-actions">
+    <button class="btn btn-primary" type="submit">Kaydet</button>
+    <a class="btn" href="{{ url_for('programs.detail', program_id=log.program_id) if (not new or back == 'program') and log.program_id else url_for('logs.list_logs', user_id=user_id or None) }}">Vazgeç</a>
+  </div>
+</form>
+{% endblock %}
+{% block scripts %}
+<script>
+  const rpe = document.getElementById('intensity_rpe'), out = document.getElementById('rpe_out');
+  rpe.addEventListener('input', () => { out.textContent = rpe.value; });
+
+  const catalog = {{ catalog | tojson }};
+  const prog = document.getElementById('program_id');
+  const step = document.getElementById('order_no');
+  const date = document.getElementById('activity_date');
+  {% if not new %}
+  const fixed = catalog.find(p => p.id === {{ log.program_id }});
+  if (fixed) { date.min = fixed.start; date.max = fixed.end; }
+  {% else %}
+  const wanted = {{ (log.order_no or 'null') | tojson }};
+  function refresh(keep) {
+    const p = catalog.find(x => String(x.id) === prog.value);
+    step.innerHTML = '';
+    if (!p) { step.add(new Option('Önce program seçin', '')); step.disabled = true; return; }
+    step.disabled = false;
+    if (!p.steps.length) step.add(new Option('Bu programda adım yok', ''));
+    p.steps.forEach(s => step.add(new Option(`${s.order_no}. ${s.name}`, s.order_no, false, keep && s.order_no === wanted)));
+    date.min = p.start; date.max = p.end;
+    if (!date.value) {
+      const today = new Date().toISOString().slice(0, 10);
+      date.value = today < p.start ? p.start : (today > p.end ? p.end : today);
+    }
+  }
+  prog.addEventListener('change', () => refresh(false));
+  refresh(true);
+  {% endif %}
+</script>
+{% endblock %}

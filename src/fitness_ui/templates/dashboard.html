@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% from "_macros.html" import rpe %}
+{% block title %}Panel{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Panel</h1><p>Veritabanının genel durumu ve son hareketler.</p></div>
+  <div class="actions">
+    <a class="btn" href="{{ url_for('meals.list_meals') }}">+ Öğün</a>
+    <a class="btn btn-primary" href="{{ url_for('logs.new_log') }}">+ Egzersiz kaydı</a>
+  </div>
+</div>
+
+<div class="stats">
+  <a class="card stat" href="{{ url_for('users.list_users') }}"><div class="label">Kullanıcı</div><div class="value">{{ counts.users }}</div></a>
+  <a class="card stat" href="{{ url_for('programs.list_programs') }}"><div class="label">Program</div><div class="value">{{ counts.programs }}</div></a>
+  <a class="card stat" href="{{ url_for('activities.list_activities') }}"><div class="label">Aktivite</div><div class="value">{{ counts.activities }}</div></a>
+  <a class="card stat" href="{{ url_for('logs.list_logs') }}"><div class="label">Egzersiz kaydı</div><div class="value">{{ counts.logs }}</div></a>
+  <a class="card stat" href="{{ url_for('meals.list_meals') }}"><div class="label">Öğün</div><div class="value">{{ counts.meals }}</div></a>
+</div>
+
+<div class="grid-2" style="margin-bottom:20px">
+  <section class="card">
+    <div class="card-head"><h2>Toplam antrenman süresi</h2><span class="muted" style="font-size:13px">dakika</span></div>
+    <div class="card-body bars">
+      {% for r in workload %}
+      <div class="bar-row" title="{{ r.sessions }} seans · Ort. RPE {{ '%.1f' % r.avg_rpe }}">
+        <a href="{{ url_for('users.detail', user_id=r.user_id) }}">{{ r.full_name }}</a>
+        <div class="bar-track"><div class="bar-fill" style="width: {{ (100 * r.minutes / max_minutes) if max_minutes else 0 }}%"></div></div>
+        <span class="num">{{ r.minutes | num }} dk · {{ r.sessions }} seans</span>
+      </div>
+      {% else %}<div class="empty">Henüz egzersiz kaydı yok.</div>{% endfor %}
+    </div>
+  </section>
+  <section class="card">
+    <div class="card-head"><h2>Toplam kalori alımı</h2><span class="muted" style="font-size:13px">kcal</span></div>
+    <div class="card-body bars">
+      {% for r in calories %}
+      <div class="bar-row" title="{{ r.meal_count }} öğün">
+        <a href="{{ url_for('users.detail', user_id=r.user_id) }}">{{ r.full_name }}</a>
+        <div class="bar-track"><div class="bar-fill warm" style="width: {{ (100 * r.total / max_calories) if max_calories else 0 }}%"></div></div>
+        <span class="num">{{ r.total | num }} kcal</span>
+      </div>
+      {% else %}<div class="empty">Henüz beslenme kaydı yok.</div>{% endfor %}
+    </div>
+  </section>
+</div>
+
+<section class="card">
+  <div class="card-head"><h2>Son egzersiz kayıtları</h2><a href="{{ url_for('logs.list_logs') }}">Tümü →</a></div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Tarih</th><th>Kullanıcı</th><th>Program</th><th>Aktivite</th><th class="num">Süre</th><th>Yoğunluk</th><th class="num">Nabız</th></tr></thead>
+      <tbody>
+      {% for l in recent %}
+        <tr>
+          <td>{{ l.activity_date | d }}</td>
+          <td>{{ l.full_name }}</td>
+          <td><a href="{{ url_for('programs.detail', program_id=l.program_id) }}">{{ l.program_name }}</a></td>
+          <td>{{ l.activity_name }}</td>
+          <td class="num">{{ l.duration_minutes }} dk</td>
+          <td>{{ rpe(l.intensity_rpe) }}</td>
+          <td class="num">{{ l.heart_rate }} bpm</td>
+        </tr>
+      {% else %}<tr><td colspan="7" class="empty">Kayıt yok.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
