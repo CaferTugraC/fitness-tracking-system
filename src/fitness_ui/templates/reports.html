@@ -13,7 +13,7 @@
     <span class="badge accent">{{ rows | length }} satır</span>
   </div>
   <div class="table-wrap"><table>
-    <thead><tr>{% for c in columns %}<th>{{ labels.get(c, c) }}</th>{% endfor %}</tr></thead>
+    <thead><tr>{% for c in columns %}<th class="{{ 'num' if c in numeric_cols }}">{{ labels.get(c, c) }}</th>{% endfor %}</tr></thead>
     <tbody>
     {% for row in rows %}
       <tr>{% for c in columns %}{% set v = row[c] %}

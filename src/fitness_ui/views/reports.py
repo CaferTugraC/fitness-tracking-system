@@ -1,3 +1,5 @@
+from numbers import Number
+
 from flask import Blueprint, abort, current_app, render_template
 
 from ..db import query
@@ -28,6 +30,17 @@ def show(report_id=None):
         abort(404)
     rows = query(current["sql"])
     columns = list(rows[0].keys()) if rows else []
+    numeric_cols = {
+        c
+        for c in columns
+        if any(isinstance(r[c], Number) and not isinstance(r[c], bool) for r in rows)
+    }
     return render_template(
-        "reports.html", reports=reports, current=current, rows=rows, columns=columns, labels=COLUMN_LABELS
+        "reports.html",
+        reports=reports,
+        current=current,
+        rows=rows,
+        columns=columns,
+        numeric_cols=numeric_cols,
+        labels=COLUMN_LABELS,
     )
