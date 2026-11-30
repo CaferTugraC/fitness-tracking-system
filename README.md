@@ -4,7 +4,7 @@
 
 A relational database-driven fitness tracking application backed by **Microsoft Access (`.accdb`)**, designed to manage user profiles, personalized workout programs, ordered workout activities, exercise execution logs, and nutrition records.
 
-> **Project Status:** In active development (Core MS Access schema, seed data, automation script, and query scenarios completed; user interface next).
+> **Project Status:** In active development (Core MS Access schema, seed data, automation script, query scenarios, and user interface options completed; optional External Views not yet implemented; English documentation sync next).
 
 ---
 
@@ -15,7 +15,7 @@ A relational database-driven fitness tracking application backed by **Microsoft 
 - **Activity Catalog & Ordered Programs:** Maintain a reusable activity catalog and define ordered activity sequences per workout program.
 - **Workout Execution Tracking:** Log completed program activities with date, duration, intensity, and heart rate — supporting repeated executions over time.
 - **Nutrition Logging:** Record daily meal entries with meal type, calorie intake, and date.
-- **External Views & UI:** *(Planned)* Role/screen-oriented SQL views and a user interface connected directly to the `.accdb` database.
+- **User Interface & Optional External Views:** Two independent user interface options (Flask and Streamlit) connected directly to the `.accdb` database; role/screen-oriented SQL views (`sql/03_views.sql`) remain optional and are not yet implemented.
 
 ---
 
@@ -45,7 +45,7 @@ A relational database-driven fitness tracking application backed by **Microsoft 
 │   ├── 00_drop_tables.sql
 │   ├── 01_create_tables.sql
 │   ├── 02_seed_data.sql
-│   ├── 03_views.sql        # Optional (with UI)
+│   ├── 03_views.sql        # Optional (not yet implemented)
 │   └── queries/            # Scenario and verification queries (`select`, `update`, `delete`)
 └── src/                    # Independent user interface options
     ├── run.py              # Flask UI entry point
@@ -130,7 +130,8 @@ The most common cause is a missing Access ODBC driver for your Python bitness: P
 - [x] Data dictionary and SQL naming/constraint finalization
 - [x] Core MS Access SQL scripts (`00_drop_tables.sql`, `01_create_tables.sql`, `02_seed_data.sql`), `scripts/build_db.ps1`, and `.accdb` setup
 - [x] Query scenarios (`sql/queries/`)
-- [ ] User interface (`src/`) and optional External Views (`sql/03_views.sql`, recommended for abstracting multi-table joins in the UI)
+- [x] User interface (`src/` — Flask and Streamlit options completed)
+- [ ] Optional External Views (`sql/03_views.sql`, not yet implemented — optional for abstracting multi-table joins in the UI)
 - [ ] English documentation sync (`docs/en/`)
 
 ---

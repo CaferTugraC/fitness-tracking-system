@@ -4,7 +4,7 @@
 
 Kullanıcı profillerini, kişisel antrenman programlarını, sıralı antrenman aktivitelerini, egzersiz gerçekleştirme kayıtlarını ve beslenme kayıtlarını yönetmek için tasarlanmış, **Microsoft Access (`.accdb`)** tabanlı ilişkisel veritabanı uygulaması.
 
-> **Proje Durumu:** Aktif geliştirme aşamasında (Çekirdek MS Access şeması, örnek veriler, kurulum betiği ve sorgu senaryoları tamamlandı; sıradaki adım kullanıcı arayüzü).
+> **Proje Durumu:** Aktif geliştirme aşamasında (Çekirdek MS Access şeması, örnek veriler, kurulum betiği, sorgu senaryoları ve kullanıcı arayüzü seçenekleri tamamlandı; isteğe bağlı External Views henüz uygulanmadı, sıradaki adım İngilizce dokümantasyon senkronizasyonu).
 
 ---
 
@@ -15,7 +15,7 @@ Kullanıcı profillerini, kişisel antrenman programlarını, sıralı antrenman
 - **Aktivite Kataloğu ve Sıralı Programlar:** Yeniden kullanılabilir bir aktivite kataloğu tutma ve her antrenman programı için sıralı aktivite listeleri tanımlama.
 - **Antrenman Gerçekleştirme Takibi:** Tamamlanan program aktivitelerini tarih, süre, yoğunluk ve kalp atış hızı bilgileriyle kaydetme; aynı program aktivitesinin farklı zamanlarda tekrar kaydedilmesini destekleme.
 - **Beslenme Takibi:** Öğün türü, kalori alımı ve tarih bilgileriyle günlük beslenme kayıtlarını tutma.
-- **External Views ve Kullanıcı Arayüzü:** *(Planlandı)* Rol/ekran odaklı SQL görünümleri ve `.accdb` veritabanına doğrudan bağlanan bir kullanıcı arayüzü.
+- **Kullanıcı Arayüzü ve İsteğe Bağlı External Views:** `.accdb` veritabanına doğrudan bağlanan iki bağımsız kullanıcı arayüzü (Flask ve Streamlit) mevcuttur; rol/ekran odaklı SQL görünümleri (`sql/03_views.sql`) hâlâ isteğe bağlıdır ve henüz uygulanmamıştır.
 
 ---
 
@@ -45,7 +45,7 @@ Kullanıcı profillerini, kişisel antrenman programlarını, sıralı antrenman
 │   ├── 00_drop_tables.sql
 │   ├── 01_create_tables.sql
 │   ├── 02_seed_data.sql
-│   ├── 03_views.sql        # İsteğe bağlı (arayüzle birlikte)
+│   ├── 03_views.sql        # İsteğe bağlı (henüz uygulanmadı)
 │   └── queries/            # Senaryo ve doğrulama sorguları (select, update, delete)
 └── src/                    # Bağımsız kullanıcı arayüzü seçenekleri
     ├── run.py              # Flask arayüzü başlatıcısı
@@ -132,7 +132,8 @@ En sık neden, Python'un bit sürümüne uygun Access ODBC sürücüsünün olma
 - [x] Veri sözlüğü, SQL adlandırma ve kısıt kararlarının netleştirilmesi
 - [x] Çekirdek MS Access SQL betikleri (`00_drop_tables.sql`, `01_create_tables.sql`, `02_seed_data.sql`), `scripts/build_db.ps1` ve `.accdb` kurulumu
 - [x] Sorgu senaryoları (`sql/queries/`)
-- [ ] Kullanıcı arayüzü (`src/`) ve isteğe bağlı External Views (`sql/03_views.sql`, arayüzde çok tablolu `JOIN` soyutlaması ve bakım kolaylığı için önerilir)
+- [x] Kullanıcı arayüzü (`src/` — Flask ve Streamlit seçenekleri tamamlandı)
+- [ ] İsteğe bağlı External Views (`sql/03_views.sql`, henüz uygulanmadı — arayüzde çok tablolu `JOIN` soyutlaması ve bakım kolaylığı için isteğe bağlı)
 - [ ] İngilizce dokümantasyon senkronizasyonu (`docs/en/`)
 
 ---
