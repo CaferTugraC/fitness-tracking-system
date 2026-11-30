@@ -89,7 +89,13 @@ py -3 -m venv .venv
 Ardından <http://127.0.0.1:5000> adresini açın. Önce MS Access'i kapatın (`.accdb` kilitli olmamalı).
 İsteğe bağlı ortam değişkenleri: `FTS_DB_PATH` (farklı `.accdb` yolu), `FTS_PORT`, `FTS_DEBUG=1`.
 
-> **"Data source name not found" hatası mı aldınız?** Python ile Office aynı bit sürümünde olmalıdır. 64-bit Office ile 64-bit Python (varsayılan) kullanın. 32-bit Office varsa 64-bit [Microsoft Access Database Engine](https://www.microsoft.com/en-us/download/details.aspx?id=54920) kurun ya da 32-bit Python kullanın.
+**Veritabanına bağlanılamıyor mu?** Kurulum kontrolünü çalıştırın; Python'un bit sürümünü, bulunan Access ODBC sürücüsünü ve sorunu çözümüyle birlikte yazar:
+
+```powershell
+.\.venv\Scripts\python src\run.py --check
+```
+
+En sık neden, Python'un bit sürümüne uygun Access ODBC sürücüsünün olmamasıdır: Python ile Office aynı bit sürümünde olmalıdır. Office/Access yoksa ya da Office 32-bit, Python 64-bit ise 64-bit [Microsoft Access Database Engine 2016](https://www.microsoft.com/en-us/download/details.aspx?id=54920) kurun (32-bit Office kuruluysa `accessdatabaseengine_X64.exe /quiet` ile) ya da 32-bit Python kullanın.
 
 Ekranlar: panel, kullanıcılar (onaylı kademeli silme), aktivite kataloğu, sıralı adımlarıyla antrenman programları, egzersiz kayıtları (tarih program aralığıyla, adım seçilen programla sınırlı), beslenme ve doğrudan `sql/queries/select_queries.sql` dosyasından okunan QS-01..QS-04 raporları.
 

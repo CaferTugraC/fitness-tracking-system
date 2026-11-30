@@ -3,28 +3,72 @@
 One connection per request (stored on flask.g); writes go through
 ``transaction()`` so multi-step deletes are atomic.
 """
+import struct
 from contextlib import contextmanager
+from pathlib import Path
 
 import pyodbc
 from flask import current_app, g
 
-ACCESS_DRIVER = "{Microsoft Access Driver (*.mdb, *.accdb)}"
+ACE_DOWNLOAD = "https://www.microsoft.com/en-us/download/details.aspx?id=54920"
 
 
 class DataError(Exception):
     """User-facing database error (already translated to a readable message)."""
 
 
+def python_bits():
+    return struct.calcsize("P") * 8
+
+
+def find_access_driver():
+    """Return the installed ODBC driver that can open .accdb files, or None.
+
+    Matched by the ``*.accdb`` pattern instead of the exact English name, because
+    the driver name is localized on some Office installations.
+    """
+    return next((d for d in pyodbc.drivers() if "*.accdb" in d.lower()), None)
+
+
+def diagnose(path):
+    """Return a list of human-readable problems that prevent connecting (empty if none)."""
+    problems = []
+    if not Path(path).is_file():
+        problems.append(
+            f"Veritabanı dosyası bulunamadı: {path}\n"
+            "Çözüm: depo kökünde `powershell -ExecutionPolicy Bypass -File .\\scripts\\build_db.ps1 "
+            "-Mode Rebuild -CleanQueries` komutunu çalıştırın."
+        )
+    if not find_access_driver():
+        bits = python_bits()
+        other = 32 if bits == 64 else 64
+        problems.append(
+            f"Bu {bits}-bit Python için .accdb açabilen bir Access ODBC sürücüsü yüklü değil.\n"
+            f"Muhtemel neden: bilgisayarda Office/Access yok ya da {other}-bit kurulu.\n"
+            f"Çözüm: {bits}-bit Microsoft Access Database Engine 2016'yı kurun ({ACE_DOWNLOAD}); "
+            f"Office {other}-bit ise kurulumu `accessdatabaseengine_X64.exe /quiet` ile başlatın. "
+            f"Alternatif: Office ile aynı bit sürümünde ({other}-bit) Python kullanın.\n"
+            f"Yüklü ODBC sürücüleri: {', '.join(pyodbc.drivers()) or '(yok)'}"
+        )
+    return problems
+
+
+def connect(path):
+    problems = diagnose(path)
+    if problems:
+        raise DataError("\n\n".join(problems))
+    try:
+        return pyodbc.connect(f"DRIVER={{{find_access_driver()}}};DBQ={path};", autocommit=False)
+    except pyodbc.Error as exc:
+        hint = ""
+        if Path(str(path)[:-6] + ".laccdb").exists():
+            hint = "\nDosya şu an MS Access'te açık görünüyor; Access'i kapatıp tekrar deneyin."
+        raise DataError(f"Veritabanına bağlanılamadı: {path}\nSürücü hatası: {exc}{hint}") from exc
+
+
 def get_db():
     if "db" not in g:
-        path = current_app.config["DB_PATH"]
-        try:
-            g.db = pyodbc.connect(f"DRIVER={ACCESS_DRIVER};DBQ={path};", autocommit=False)
-        except pyodbc.Error as exc:
-            raise DataError(
-                f"Veritabanına bağlanılamadı: {path}. "
-                "Dosyanın var olduğundan ve MS Access'te açık olmadığından emin olun."
-            ) from exc
+        g.db = connect(current_app.config["DB_PATH"])
     return g.db
 
 

@@ -89,7 +89,13 @@ py -3 -m venv .venv
 Then open <http://127.0.0.1:5000>. Close MS Access first (the `.accdb` must not be locked).
 Optional environment variables: `FTS_DB_PATH` (alternative `.accdb` path), `FTS_PORT`, `FTS_DEBUG=1`.
 
-> **"Data source name not found" error?** Python and Office must have the same bitness. With 64-bit Office use 64-bit Python (default). With 32-bit Office, either install the 64-bit [Microsoft Access Database Engine](https://www.microsoft.com/en-us/download/details.aspx?id=54920) or use 32-bit Python.
+**Cannot connect to the database?** Run the setup check; it reports the Python bitness, the detected Access ODBC driver and the exact problem with its fix:
+
+```powershell
+.\.venv\Scripts\python src\run.py --check
+```
+
+The most common cause is a missing Access ODBC driver for your Python bitness: Python and Office must have the same bitness. With no Office/Access, or with 32-bit Office and 64-bit Python, install the 64-bit [Microsoft Access Database Engine 2016](https://www.microsoft.com/en-us/download/details.aspx?id=54920) (`accessdatabaseengine_X64.exe /quiet` if 32-bit Office is installed), or use 32-bit Python.
 
 Screens: dashboard, users (with intentional cascade delete), activity catalog, workout programs with ordered steps, workout logs (date restricted to the program range, steps restricted to the selected program), meals, and the QS-01..QS-04 reports read directly from `sql/queries/select_queries.sql`.
 
