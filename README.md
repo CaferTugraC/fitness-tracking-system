@@ -4,7 +4,7 @@
 
 A relational database-driven fitness tracking application backed by **Microsoft Access (`.accdb`)**, designed to manage user profiles, personalized workout programs, ordered workout activities, exercise execution logs, and nutrition records.
 
-> **Project Status:** In active development (Core MS Access schema, seed data, automation script, query scenarios, and user interface options completed; optional External Views not yet implemented; English documentation sync next).
+> **Project Status:** In active development (Core MS Access schema, seed data, automation script, query scenarios, user interface options, and English documentation sync completed; optional External Views not yet implemented).
 
 ---
 
@@ -132,7 +132,7 @@ The most common cause is a missing Access ODBC driver for your Python bitness: P
 - [x] Query scenarios (`sql/queries/`)
 - [x] User interface (`src/` — Flask and Streamlit options completed)
 - [ ] Optional External Views (`sql/03_views.sql`, not yet implemented — optional for abstracting multi-table joins in the UI)
-- [ ] English documentation sync (`docs/en/`)
+- [x] English documentation sync (`docs/en/`)
 
 ---
 
