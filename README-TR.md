@@ -4,7 +4,7 @@
 
 Kullanıcı profillerini, kişisel antrenman programlarını, sıralı antrenman aktivitelerini, egzersiz gerçekleştirme kayıtlarını ve beslenme kayıtlarını yönetmek için tasarlanmış, **Microsoft Access (`.accdb`)** tabanlı ilişkisel veritabanı uygulaması.
 
-> **Proje Durumu:** Aktif geliştirme aşamasında (Çekirdek MS Access şeması, örnek veriler, kurulum betiği, sorgu senaryoları ve kullanıcı arayüzü seçenekleri tamamlandı; isteğe bağlı External Views henüz uygulanmadı, sıradaki adım İngilizce dokümantasyon senkronizasyonu).
+> **Proje Durumu:** Aktif geliştirme aşamasında (Çekirdek MS Access şeması, örnek veriler, kurulum betiği, sorgu senaryoları, kullanıcı arayüzü seçenekleri ve İngilizce dokümantasyon senkronizasyonu tamamlandı; isteğe bağlı External Views henüz uygulanmadı).
 
 ---
 
@@ -134,7 +134,7 @@ En sık neden, Python'un bit sürümüne uygun Access ODBC sürücüsünün olma
 - [x] Sorgu senaryoları (`sql/queries/`)
 - [x] Kullanıcı arayüzü (`src/` — Flask ve Streamlit seçenekleri tamamlandı)
 - [ ] İsteğe bağlı External Views (`sql/03_views.sql`, henüz uygulanmadı — arayüzde çok tablolu `JOIN` soyutlaması ve bakım kolaylığı için isteğe bağlı)
-- [ ] İngilizce dokümantasyon senkronizasyonu (`docs/en/`)
+- [x] İngilizce dokümantasyon senkronizasyonu (`docs/en/`)
 
 ---
 
